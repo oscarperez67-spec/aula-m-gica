@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Puente de Ideas - Conectores 3° Grado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Paleta principal 3° Grado (Verde) */
+      --tema-claro: #4ade80;
+      --tema-medio: #22c55e;
+      --tema-oscuro: #15803d;
+      --tema-borde-suave: #bbf7d0;
+      --tema-superficie: #dcfce7;
+      --fondo-arriba: #dcfce7;
+      --fondo-abajo: #f0fdf4;
+      --texto-oscuro: #0f172a;
+      --texto-suave: #475569;
+      --blanco: #ffffff;
+
+      /* Colores por familia de conectores */
+      --cat-tiempo: #0284c7;
+      --cat-tiempo-borde: #0369a1;
+      --cat-tiempo-bg: #e0f2fe;
+
+      --cat-causa: #16a34a;
+      --cat-causa-borde: #15803d;
+      --cat-causa-bg: #dcfce7;
+
+      --cat-contraste: #ea580c;
+      --cat-contraste-borde: #c2410c;
+      --cat-contraste-bg: #ffedd5;
+
+      --cat-adicion: #9333ea;
+      --cat-adicion-borde: #7e22ce;
+      --cat-adicion-bg: #f3e8ff;
+
+      --exito: #16a34a;
+      --error: #dc2626;
+      --oro: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Fredoka', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--fondo-arriba) 0%, var(--fondo-abajo) 100%);
+      color: var(--texto-oscuro);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px;
+    }
+
+    /* Barra superior persistente */
+    .top-bar {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-3d {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      user-select: none;
+    }
+
+    .btn-3d:active {
+      transform: translateY(4px);
+    }
+
+    .btn-tema {
+      background: linear-gradient(180deg, var(--tema-claro) 0%, var(--tema-medio) 100%);
+      color: var(--blanco);
+      border-bottom: 5px solid var(--tema-oscuro);
+      padding: 10px 18px;
+      font-size: 1rem;
+    }
+
+    .btn-tema:active {
+      border-bottom-width: 1px;
+      margin-top: 4px;
+    }
+
+    .btn-blanco {
+      background: var(--blanco);
+      color: var(--tema-oscuro);
+      border: 2px solid var(--tema-claro);
+      border-bottom: 5px solid var(--tema-medio);
+      padding: 9px 16px;
+      font-size: 0.95rem;
+    }
+
+    .btn-blanco:active {
+      border-bottom-width: 2px;
+      margin-top: 3px;
+    }
+
+    .btn-accion {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: var(--blanco);
+      border-bottom: 5px solid #0369a1;
+      padding: 12px 24px;
+      font-size: 1.1rem;
+    }
+
+    .btn-accion:active {
+      border-bottom-width: 1px;
+      margin-top: 4px;
+    }
+
+    /* Encabezado principal */
+    .hero-header {
+      width: 100%;
+      max-width: 820px;
+      background: linear-gradient(135deg, var(--tema-claro) 0%, var(--tema-medio) 100%);
+      border-bottom: 6px solid var(--tema-oscuro);
+      border-radius: 24px;
+      padding: 20px 18px;
+      text-align: center;
+      color: var(--blanco);
+      box-shadow: 0 10px 24px rgba(21, 128, 61, 0.22);
+      margin-bottom: 18px;
+    }
+
+    .hero-header h1 {
+      font-family: 'Lilita One', cursive, sans-serif;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      letter-spacing: 0.6px;
+      text-shadow: 0 3px 0 var(--tema-oscuro);
+      margin-bottom: 6px;
+    }
+
+    .hero-header p {
+      font-size: clamp(0.95rem, 2.6vw, 1.12rem);
+      font-weight: 500;
+      opacity: 0.96;
+    }
+
+    /* Contenedor de pantallas */
+    .app-card {
+      width: 100%;
+      max-width: 820px;
+      background: var(--blanco);
+      border: 3px solid var(--tema-borde-suave);
+      border-bottom: 6px solid var(--tema-claro);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 10px 25px rgba(21, 128, 61, 0.1);
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Guía rápida de categorías */
+    .section-title {
+      font-family: 'Lilita One', cursive, sans-serif;
+      color: var(--tema-oscuro);
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .guide-card {
+      border-radius: 18px;
+      padding: 14px 12px;
+      cursor: pointer;
+      text-align: left;
+      border: 2px solid transparent;
+      border-bottom-width: 5px;
+      transition: transform 0.12s ease;
+    }
+
+    .guide-card:active {
+      transform: translateY(3px);
+    }
+
+    .guide-card h3 {
+      font-family: 'Lilita One', cursive, sans-serif;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .guide-card .words {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .guide-card .example {
+      font-size: 0.88rem;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 7px 9px;
+      border-radius: 10px;
+      color: var(--texto-oscuro);
+      display: none;
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+
+    .guide-card.open .example {
+      display: block;
+    }
+
+    .guide-card .tap-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .cat-tiempo { background: var(--cat-tiempo-bg); border-color: var(--cat-tiempo); border-bottom-color: var(--cat-tiempo-borde); color: var(--cat-tiempo-borde); }
+    .cat-causa { background: var(--cat-causa-bg); border-color: var(--cat-causa); border-bottom-color: var(--cat-causa-borde); color: var(--cat-causa-borde); }
+    .cat-contraste { background: var(--cat-contraste-bg); border-color: var(--cat-contraste); border-bottom-color: var(--cat-contraste-borde); color: var(--cat-contraste-borde); }
+    .cat-adicion { background: var(--cat-adicion-bg); border-color: var(--cat-adicion); border-bottom-color: var(--cat-adicion-borde); color: var(--cat-adicion-borde); }
+
+    /* Selector de niveles */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .level-btn {
+      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+      border: 3px solid var(--tema-claro);
+      border-bottom: 6px solid var(--tema-oscuro);
+      border-radius: 20px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--texto-oscuro);
+      font-family: 'Fredoka', sans-serif;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .level-btn:hover {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+    }
+
+    .level-btn:active {
+      transform: translateY(4px);
+    }
+
+    .level-badge {
+      display: inline-block;
+      background: var(--tema-medio);
+      color: var(--blanco);
+      font-family: 'Lilita One', cursive, sans-serif;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .level-btn h3 {
+      font-family: 'Lilita One', cursive, sans-serif;
+      color: var(--tema-oscuro);
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .level-btn p {
+      font-size: 0.95rem;
+      color: var(--texto-suave);
+      line-height: 1.35;
+    }
+
+    /* HUD de juego */
+    .game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed var(--tema-borde-suave);
+    }
+
+    .hud-pill {
+      background: var(--tema-superficie);
+      color: var(--tema-oscuro);
+      border: 2px solid var(--tema-claro);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 2px solid #cbd5e1;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--tema-claro), var(--tema-medio));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Zona del puente (oración) */
+    .story-title {
+      font-family: 'Lilita One', cursive, sans-serif;
+      color: var(--tema-oscuro);
+      text-align: center;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .sentence-box {
+      background: #f8fafc;
+      border: 3px solid var(--tema-borde-suave);
+      border-radius: 20px;
+      padding: 24px 18px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: clamp(1.25rem, 3.6vw, 1.65rem);
+      font-weight: 600;
+      line-height: 1.75;
+      color: var(--texto-oscuro);
+    }
+
+    .sentence-box.story-mode {
+      text-align: left;
+      font-size: clamp(1.15rem, 3.2vw, 1.4rem);
+      line-height: 1.9;
+    }
+
+    .bridge-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 118px;
+      padding: 2px 14px;
+      margin: 0 5px;
+      border-radius: 12px;
+      border: 3px dashed var(--tema-medio);
+      background: var(--tema-superficie);
+      color: var(--tema-oscuro);
+      font-weight: 700;
+      vertical-align: middle;
+      transition: all 0.2s ease;
+    }
+
+    .bridge-slot.active-slot {
+      border-style: solid;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.45);
+      animation: pulseSlot 1.4s infinite;
+    }
+
+    @keyframes pulseSlot {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .bridge-slot.filled {
+      border-style: solid;
+      color: var(--blanco);
+      animation: popIn 0.25s ease;
+    }
+
+    .bridge-slot.filled.tiempo { background: var(--cat-tiempo); border-color: var(--cat-tiempo-borde); }
+    .bridge-slot.filled.causa { background: var(--cat-causa); border-color: var(--cat-causa-borde); }
+    .bridge-slot.filled.contraste { background: var(--cat-contraste); border-color: var(--cat-contraste-borde); }
+    .bridge-slot.filled.adicion { background: var(--cat-adicion); border-color: var(--cat-adicion-borde); }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    /* Fichas de conectores */
+    .options-label {
+      text-align: center;
+      font-weight: 600;
+      color: var(--texto-suave);
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .chip-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.1rem, 3vw, 1.3rem);
+      font-weight: 700;
+      padding: 13px 22px;
+      min-width: 135px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+      color: var(--tema-oscuro);
+      border: 3px solid var(--tema-claro);
+      border-bottom: 6px solid var(--tema-medio);
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .chip-btn:hover:not(:disabled) {
+      background: var(--tema-superficie);
+    }
+
+    .chip-btn:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+
+    .chip-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .chip-btn.shake {
+      animation: shake 0.38s ease;
+      border-color: var(--error);
+      border-bottom-color: #991b1b;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    /* Retroalimentación */
+    .feedback-box {
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.4;
+      display: none;
+      margin-bottom: 16px;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .feedback-box.show {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.correct {
+      background: #dcfce7;
+      border: 2px solid #16a34a;
+      color: #14532d;
+    }
+
+    .feedback-box.hint {
+      background: #ffedd5;
+      border: 2px solid #ea580c;
+      color: #7c2d12;
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    /* Pantalla de resultados */
+    .results-box {
+      text-align: center;
+      padding: 10px 6px;
+    }
+
+    .stars-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .results-box h2 {
+      font-family: 'Lilita One', cursive, sans-serif;
+      font-size: clamp(1.7rem, 5vw, 2.3rem);
+      color: var(--tema-oscuro);
+      margin-bottom: 8px;
+    }
+
+    .results-score {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--tema-medio);
+      margin-bottom: 10px;
+    }
+
+    .results-msg {
+      color: var(--texto-suave);
+      font-size: 1.05rem;
+      margin-bottom: 22px;
+    }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Modal de guía dentro del juego */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--blanco);
+      border: 3px solid var(--tema-claro);
+      border-radius: 22px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-family: 'Lilita One', cursive, sans-serif;
+      color: var(--tema-oscuro);
+      font-size: 1.4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de navegación persistente -->
+  <div class="top-bar">
+    <!-- Visible en la pantalla de selección de niveles -->
+    <a id="btn-aula-magica" href="../lenguaje.html" class="btn-3d btn-tema" title="Volver a Aula Mágica">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Aula Mágica
+    </a>
+
+    <!-- Visible dentro de los ejercicios y resultados -->
+    <button id="btn-regreso-menu" class="btn-3d btn-tema" style="display:none;" onclick="goHome()" title="Regresar al menú de niveles">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Regreso Menú
+    </button>
+
+    <!-- Guía rápida visible solo durante el juego -->
+    <button id="btn-open-guide" class="btn-3d btn-blanco" style="display:none;" onclick="toggleGuideModal(true)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+      Ver Guía
+    </button>
+  </div>
+
+  <!-- Encabezado -->
+  <header class="hero-header">
+    <h1>El Puente de Ideas</h1>
+    <p>3° Grado: Une las oraciones con las palabras conectores</p>
+  </header>
+
+  <main class="app-card">
+
+    <!-- PANTALLA 1: INICIO Y SELECCIÓN DE NIVEL -->
+    <section id="screen-home" class="screen active">
+      <h2 class="section-title">1. Toca cada tarjeta para recordar los conectores</h2>
+      <div class="guide-grid">
+        <div class="guide-card cat-tiempo" onclick="this.classList.toggle('open')">
+          <h3>Tiempo y orden</h3>
+          <div class="words">primero, después, luego, antes, al final</div>
+          <div class="tap-hint">Toca para ver ejemplo</div>
+          <div class="example"><strong>Primero</strong> guardé mis juguetes y <strong>después</strong> cené.</div>
+        </div>
+
+        <div class="guide-card cat-causa" onclick="this.classList.toggle('open')">
+          <h3>Causa y efecto</h3>
+          <div class="words">porque, por eso</div>
+          <div class="tap-hint">Toca para ver ejemplo</div>
+          <div class="example">Me puse suéter <strong>porque</strong> hacía mucho frío.</div>
+        </div>
+
+        <div class="guide-card cat-contraste" onclick="this.classList.toggle('open')">
+          <h3>Contraste</h3>
+          <div class="words">pero, aunque</div>
+          <div class="tap-hint">Toca para ver ejemplo</div>
+          <div class="example">Quería ir al parque, <strong>pero</strong> empezó a llover.</div>
+        </div>
+
+        <div class="guide-card cat-adicion" onclick="this.classList.toggle('open')">
+          <h3>Adición</h3>
+          <div class="words">también, además</div>
+          <div class="tap-hint">Toca para ver ejemplo</div>
+          <div class="example">Comí una manzana y <strong>también</strong> tomé agua.</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">2. Elige un nivel para jugar</h2>
+      <div class="levels-grid">
+        <button class="level-btn" onclick="startLevel(1)">
+          <span class="level-badge">Nivel 1</span>
+          <h3>Primeros Puentes</h3>
+          <p>10 oraciones al azar. Elige entre 2 conectores para unir cada idea.</p>
+        </button>
+
+        <button class="level-btn" onclick="startLevel(2)">
+          <span class="level-badge">Nivel 2</span>
+          <h3>Constructor Experto</h3>
+          <p>10 oraciones al azar. Elige entre 4 conectores mezclados.</p>
+        </button>
+
+        <button class="level-btn" onclick="startLevel(3)">
+          <span class="level-badge">Nivel 3</span>
+          <h3>Historia en Cadena</h3>
+          <p>3 cuentos cortos al azar. Completa cada uno con 3 conectores.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: JUEGO -->
+    <section id="screen-game" class="screen">
+      <div class="game-hud">
+        <div class="hud-pill" id="hud-level">Nivel 1</div>
+        <div class="hud-pill" id="hud-progress">Oración 1 / 10</div>
+        <div class="hud-pill" id="hud-score">Puntos: 0</div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div id="story-title" class="story-title" style="display:none;"></div>
+
+      <div id="sentence-box" class="sentence-box"></div>
+
+      <div id="options-label" class="options-label">Toca el conector que mejor une la idea:</div>
+      <div id="options-grid" class="options-grid"></div>
+
+      <div id="feedback-box" class="feedback-box">
+        <span id="feedback-icon"></span>
+        <span id="feedback-text"></span>
+      </div>
+
+      <div class="action-row">
+        <button id="btn-next" class="btn-3d btn-accion" style="display:none;" onclick="nextItem()">
+          Siguiente
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: RESULTADOS -->
+    <section id="screen-results" class="screen">
+      <div class="results-box">
+        <div class="stars-row" id="stars-row"></div>
+        <h2 id="results-title">Excelente trabajo</h2>
+        <div class="results-score" id="results-score"></div>
+        <p class="results-msg" id="results-msg"></p>
+        <div class="results-actions">
+          <button class="btn-3d btn-blanco" onclick="goHome()">Regreso Menú</button>
+          <button class="btn-3d btn-tema" onclick="startLevel(currentLevel)">Jugar de nuevo</button>
+          <button id="btn-next-level" class="btn-3d btn-accion" onclick="startLevel(currentLevel + 1)">Siguiente Nivel</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal de guía rápida durante el juego -->
+  <div id="guide-modal" class="modal-backdrop" onclick="if(event.target === this) toggleGuideModal(false)">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Guía Rápida de Conectores</h3>
+        <button class="btn-3d btn-tema" style="padding: 6px 14px;" onclick="toggleGuideModal(false)">Cerrar</button>
+      </div>
+      <div class="guide-grid" style="margin-bottom: 0;">
+        <div class="guide-card cat-tiempo open">
+          <h3>Tiempo y orden</h3>
+          <div class="words">primero, después, luego, antes, al final</div>
+          <div class="example">Indican en qué orden pasan las cosas.</div>
+        </div>
+        <div class="guide-card cat-causa open">
+          <h3>Causa y efecto</h3>
+          <div class="words">porque, por eso</div>
+          <div class="example">Explican el motivo o el resultado.</div>
+        </div>
+        <div class="guide-card cat-contraste open">
+          <h3>Contraste</h3>
+          <div class="words">pero, aunque</div>
+          <div class="example">Muestran un cambio o un obstáculo.</div>
+        </div>
+        <div class="guide-card cat-adicion open">
+          <h3>Adición</h3>
+          <div class="words">también, además</div>
+          <div class="example">Suman o agregan una idea extra.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       CONFIGURACIÓN DE PARTIDA
+       ============================================================ */
+    const QUESTIONS_PER_ROUND = 10; // Oraciones por ronda en Nivel 1 y Nivel 2
+    const STORIES_PER_ROUND = 3;    // Historias por ronda en Nivel 3 (9 conectores)
+
+    /* ============================================================
+       BANCO DE 50 ORACIONES PARA 3° GRADO
+       ============================================================ */
+    const SENTENCES_BANK = [
+      // --- CAUSA Y EFECTO (13) ---
+      {
+        p1: "Me puse mi suéter verde",
+        p2: "hacía mucho frío afuera.",
+        ans: "porque",
+        cat: "causa",
+        d1: "pero",
+        d2: ["pero", "después", "también"],
+        hint: "La segunda parte explica el motivo. Busca un conector de causa.",
+        exp: "Muy bien: 'porque' explica la razón de ponerte el suéter."
+      },
+      {
+        p1: "Ana estudió sus tablas,",
+        p2: "contestó muy rápido en clase.",
+        ans: "por eso",
+        cat: "causa",
+        d1: "aunque",
+        d2: ["aunque", "primero", "además"],
+        hint: "Contestar rápido fue el resultado de estudiar. Busca causa y efecto.",
+        exp: "Correcto: 'por eso' muestra el resultado de haber estudiado."
+      },
+      {
+        p1: "El perro mueve la cola",
+        p2: "está feliz de vernos llegar.",
+        ans: "porque",
+        cat: "causa",
+        d1: "luego",
+        d2: ["luego", "pero", "antes"],
+        hint: "Estar feliz es el motivo por el que mueve la cola.",
+        exp: "Exacto: 'porque' explica por qué el perro mueve la cola."
+      },
+      {
+        p1: "Llovió toda la noche,",
+        p2: "había muchos charcos en la calle.",
+        ans: "por eso",
+        cat: "causa",
+        d1: "pero",
+        d2: ["pero", "después", "también"],
+        hint: "Los charcos son el resultado de la lluvia.",
+        exp: "Genial: 'por eso' conecta la lluvia con los charcos."
+      },
+      {
+        p1: "Tomé mucha agua fresca",
+        p2: "tenía bastante sed después de correr.",
+        ans: "porque",
+        cat: "causa",
+        d1: "después",
+        d2: ["después", "aunque", "además"],
+        hint: "Tener sed es la razón por la que tomaste agua.",
+        exp: "Bien hecho: 'porque' indica el motivo de tomar agua."
+      },
+      {
+        p1: "Luis olvidó su lápiz en casa,",
+        p2: "su amiga le prestó uno de su estuche.",
+        ans: "por eso",
+        cat: "causa",
+        d1: "aunque",
+        d2: ["aunque", "primero", "también"],
+        hint: "Prestarle un lápiz fue el resultado de olvidarlo.",
+        exp: "Correcto: 'por eso' une el olvido con la ayuda de su amiga."
+      },
+      {
+        p1: "Me acosté temprano anoche",
+        p2: "hoy teníamos excursión escolar.",
+        ans: "porque",
+        cat: "causa",
+        d1: "pero",
+        d2: ["pero", "al final", "además"],
+        hint: "La excursión es el motivo para dormir temprano.",
+        exp: "Muy bien: 'porque' explica por qué te acostaste temprano."
+      },
+      {
+        p1: "Mi planta recibió sol y agua,",
+        p2: "creció muy bonita y con flores.",
+        ans: "por eso",
+        cat: "causa",
+        d1: "pero",
+        d2: ["pero", "antes", "también"],
+        hint: "Crecer bonita es el resultado de cuidarla bien.",
+        exp: "Excelente: 'por eso' señala el resultado de cuidar la planta."
+      },
+      {
+        p1: "El bebé comenzó a reír",
+        p2: "su hermano le hizo caras chistosas.",
+        ans: "porque",
+        cat: "causa",
+        d1: "después",
+        d2: ["después", "pero", "además"],
+        hint: "Las caras chistosas son la causa de su risa.",
+        exp: "Exacto: 'porque' cuenta el motivo por el que rió el bebé."
+      },
+      {
+        p1: "Se acabó la leche del refrigerador,",
+        p2: "fuimos a la tiendita de la esquina.",
+        ans: "por eso",
+        cat: "causa",
+        d1: "aunque",
+        d2: ["aunque", "luego", "también"],
+        hint: "Ir a la tienda fue el efecto de que se acabara la leche.",
+        exp: "Muy bien: 'por eso' conecta lo que faltaba con ir a comprarlo."
+      },
+      {
+        p1: "Usamos gorra en el recreo",
+        p2: "el sol brillaba muy fuerte.",
+        ans: "porque",
+        cat: "causa",
+        d1: "pero",
+        d2: ["pero", "primero", "además"],
+        hint: "El sol fuerte es la razón de usar gorra.",
+        exp: "Correcto: 'porque' explica el motivo de protegerse del sol."
+      },
+      {
+        p1: "Ordenamos todos los juguetes rápido,",
+        p2: "pudimos ver nuestra caricatura favorita.",
+        ans: "por eso",
+        cat: "causa",
+        d1: "aunque",
+        d2: ["aunque", "antes", "también"],
+        hint: "Ver la caricatura fue el resultado de ordenar rápido.",
+        exp: "Genial: 'por eso' muestra la recompensa de ordenar a tiempo."
+      },
+      {
+        p1: "Mi gato se subió a la cama",
+        p2: "quería dormir una siesta calientita.",
+        ans: "porque",
+        cat: "causa",
+        d1: "luego",
+        d2: ["luego", "pero", "al final"],
+        hint: "Querer dormir es el motivo de subirse a la cama.",
+        exp: "Bien hecho: 'porque' indica la razón de lo que hizo el gato."
+      },
+
+      // --- CONTRASTE (13) ---
+      {
+        p1: "Quería comer helado de fresa,",
+        p2: "solo quedaba de chocolate.",
+        ans: "pero",
+        cat: "contraste",
+        d1: "porque",
+        d2: ["porque", "después", "también"],
+        hint: "Quería un sabor y pasó algo distinto. Busca contraste.",
+        exp: "Muy bien: 'pero' muestra el cambio entre lo que quería y lo que había."
+      },
+      {
+        p1: "Salimos a caminar al parque,",
+        p2: "el cielo estaba lleno de nubes.",
+        ans: "aunque",
+        cat: "contraste",
+        d1: "por eso",
+        d2: ["por eso", "primero", "además"],
+        hint: "Las nubes no impidieron que salieran a caminar.",
+        exp: "Excelente: 'aunque' une dos ideas que parecen oponerse."
+      },
+      {
+        p1: "Busqué mi pelota en el patio,",
+        p2: "no pude encontrarla por ningún lado.",
+        ans: "pero",
+        cat: "contraste",
+        d1: "después",
+        d2: ["después", "porque", "también"],
+        hint: "La buscó, pero el resultado fue lo contrario a lo esperado.",
+        exp: "Correcto: 'pero' marca el contraste entre buscar y no hallarla."
+      },
+      {
+        p1: "Mateo terminó su dibujo muy bonito,",
+        p2: "solo tenía tres colores.",
+        ans: "aunque",
+        cat: "contraste",
+        d1: "por eso",
+        d2: ["por eso", "luego", "además"],
+        hint: "Tener pocos colores era difícil, y aun así le quedó bonito.",
+        exp: "Genial: 'aunque' indica que lo logró a pesar de tener pocos colores."
+      },
+      {
+        p1: "La tortuga camina despacito,",
+        p2: "siempre llega hasta su comida.",
+        ans: "pero",
+        cat: "contraste",
+        d1: "porque",
+        d2: ["porque", "antes", "también"],
+        hint: "Caminar lento no le impide llegar a su meta.",
+        exp: "Exacto: 'pero' contrasta su paso lento con lograr llegar."
+      },
+      {
+        p1: "Sofía cantó frente a todo el salón,",
+        p2: "sentía un poco de pena al empezar.",
+        ans: "aunque",
+        cat: "contraste",
+        d1: "por eso",
+        d2: ["por eso", "después", "además"],
+        hint: "La pena no le impidió cantar frente a todos.",
+        exp: "Muy bien: 'aunque' muestra que venció la pena."
+      },
+      {
+        p1: "Me gustan mucho las uvas verdes,",
+        p2: "prefiero las manzanas rojas.",
+        ans: "pero",
+        cat: "contraste",
+        d1: "luego",
+        d2: ["luego", "porque", "primero"],
+        hint: "Se comparan dos frutas mostrando una preferencia distinta.",
+        exp: "Correcto: 'pero' ayuda a comparar los dos sabores."
+      },
+      {
+        p1: "El cachorro es muy chiquito,",
+        p2: "salta tan alto como un conejo.",
+        ans: "pero",
+        cat: "contraste",
+        d1: "por eso",
+        d2: ["por eso", "antes", "también"],
+        hint: "Por ser chiquito sorprende que salte tan alto.",
+        exp: "Bien hecho: 'pero' resalta esa sorpresa."
+      },
+      {
+        p1: "Fuimos a visitar a los abuelos,",
+        p2: "su casa queda bastante lejos.",
+        ans: "aunque",
+        cat: "contraste",
+        d1: "porque",
+        d2: ["porque", "al final", "además"],
+        hint: "La distancia no impidió que fueran a verlos.",
+        exp: "Excelente: 'aunque' señala que fueron a pesar de la distancia."
+      },
+      {
+        p1: "El cuento era muy cortito,",
+        p2: "nos dejó una gran enseñanza.",
+        ans: "pero",
+        cat: "contraste",
+        d1: "después",
+        d2: ["después", "porque", "también"],
+        hint: "Era corto, y aun así enseñó mucho.",
+        exp: "Correcto: 'pero' une el tamaño corto con su gran valor."
+      },
+      {
+        p1: "Mi bicicleta es algo viejita,",
+        p2: "todavía funciona de maravilla.",
+        ans: "pero",
+        cat: "contraste",
+        d1: "por eso",
+        d2: ["por eso", "luego", "además"],
+        hint: "Ser viejita no impide que funcione muy bien.",
+        exp: "Muy bien: 'pero' marca la diferencia entre su edad y lo bien que anda."
+      },
+      {
+        p1: "Terminamos el rompecabezas en equipo,",
+        p2: "tenía muchísimas piezas pequeñas.",
+        ans: "aunque",
+        cat: "contraste",
+        d1: "por eso",
+        d2: ["por eso", "primero", "también"],
+        hint: "Tener muchas piezas lo hacía difícil, pero lo lograron.",
+        exp: "Genial: 'aunque' explica que superaron un reto difícil."
+      },
+      {
+        p1: "Intenté atrapar la mariposa con la vista,",
+        p2: "voló muy rápido sobre las flores.",
+        ans: "pero",
+        cat: "contraste",
+        d1: "porque",
+        d2: ["porque", "después", "además"],
+        hint: "Quiso seguirla, pero ella se escapó rápido.",
+        exp: "Exacto: 'pero' muestra el cambio repentino."
+      },
+
+      // --- TIEMPO Y ORDEN (12) ---
+      {
+        p1: "Para lavarte los dientes,",
+        p2: "pon un poco de pasta en el cepillo.",
+        ans: "primero",
+        cat: "tiempo",
+        d1: "pero",
+        d2: ["pero", "porque", "también"],
+        hint: "Es el paso número uno de la acción. Busca un conector de orden.",
+        exp: "Correcto: 'primero' señala cómo empezar."
+      },
+      {
+        p1: "Hice toda mi tarea de español y",
+        p2: "salí a jugar con mis primos.",
+        ans: "después",
+        cat: "tiempo",
+        d1: "aunque",
+        d2: ["aunque", "porque", "pero"],
+        hint: "Jugar pasó al terminar la tarea. Busca un conector de tiempo.",
+        exp: "Muy bien: 'después' indica qué acción va enseguida."
+      },
+      {
+        p1: "Me lavé muy bien las manos",
+        p2: "de comer mi sándwich en el recreo.",
+        ans: "antes",
+        cat: "tiempo",
+        d1: "pero",
+        d2: ["pero", "por eso", "además"],
+        hint: "Lavarse las manos ocurre previo a comer.",
+        exp: "Excelente: 'antes' indica lo que debe hacerse previo a comer."
+      },
+      {
+        p1: "Guardamos los colores en la caja y",
+        p2: "limpiamos nuestra mesa de trabajo.",
+        ans: "luego",
+        cat: "tiempo",
+        d1: "porque",
+        d2: ["porque", "aunque", "pero"],
+        hint: "Limpiar la mesa sucede enseguida de guardar los colores.",
+        exp: "Genial: 'luego' ordena la segunda acción."
+      },
+      {
+        p1: "Recortamos las figuras, las pegamos y",
+        p2: "escribimos nuestro nombre en la hoja.",
+        ans: "al final",
+        cat: "tiempo",
+        d1: "porque",
+        d2: ["porque", "pero", "aunque"],
+        hint: "Poner el nombre es el último paso de la actividad.",
+        exp: "Exacto: 'al final' marca el cierre de los pasos."
+      },
+      {
+        p1: "Cuando preparo agua de limón,",
+        p2: "lavo bien los limones con agua limpia.",
+        ans: "primero",
+        cat: "tiempo",
+        d1: "aunque",
+        d2: ["aunque", "por eso", "pero"],
+        hint: "Es la primera acción de la receta.",
+        exp: "Muy bien: 'primero' indica el inicio de la preparación."
+      },
+      {
+        p1: "Desayuné fruta con yogur y",
+        p2: "me puse el uniforme de la escuela.",
+        ans: "después",
+        cat: "tiempo",
+        d1: "pero",
+        d2: ["pero", "porque", "aunque"],
+        hint: "Ponerse el uniforme pasa enseguida de desayunar.",
+        exp: "Correcto: 'después' ordena tu rutina de la mañana."
+      },
+      {
+        p1: "Siempre reviso mi mochila",
+        p2: "de salir de casa por la mañana.",
+        ans: "antes",
+        cat: "tiempo",
+        d1: "por eso",
+        d2: ["por eso", "pero", "también"],
+        hint: "Revisar la mochila pasa previo a salir de casa.",
+        exp: "Bien hecho: 'antes' señala lo que haces previo a salir."
+      },
+      {
+        p1: "Le dimos croquetas al cachorro y",
+        p2: "le servimos agua fresca en su plato.",
+        ans: "luego",
+        cat: "tiempo",
+        d1: "aunque",
+        d2: ["aunque", "porque", "pero"],
+        hint: "Servir el agua sigue justo detrás de dar croquetas.",
+        exp: "Excelente: 'luego' indica la acción siguiente."
+      },
+      {
+        p1: "Cantamos las mañanitas, partimos el pastel y",
+        p2: "rompimos la piñata de estrella.",
+        ans: "al final",
+        cat: "tiempo",
+        d1: "porque",
+        d2: ["porque", "pero", "antes"],
+        hint: "Romper la piñata fue la última parte de la fiesta.",
+        exp: "Correcto: 'al final' muestra el cierre de la celebración."
+      },
+      {
+        p1: "Para cruzar la calle con cuidado,",
+        p2: "mira hacia los dos lados.",
+        ans: "primero",
+        cat: "tiempo",
+        d1: "pero",
+        d2: ["pero", "por eso", "además"],
+        hint: "Mirar a los lados es el primer paso por seguridad.",
+        exp: "Muy bien: 'primero' marca la acción inicial."
+      },
+      {
+        p1: "Sembramos la semilla en la maceta y",
+        p2: "la regamos con un poquito de agua.",
+        ans: "después",
+        cat: "tiempo",
+        d1: "aunque",
+        d2: ["aunque", "porque", "pero"],
+        hint: "Regar la maceta se hace enseguida de sembrar.",
+        exp: "Genial: 'después' ordena los pasos para plantar."
+      },
+
+      // --- ADICIÓN (12) ---
+      {
+        p1: "En el parque jugué en los columpios y",
+        p2: "me subí a la resbaladilla.",
+        ans: "también",
+        cat: "adicion",
+        d1: "porque",
+        d2: ["porque", "pero", "antes"],
+        hint: "Estás agregando otro juego más. Busca un conector de adición.",
+        exp: "Muy bien: 'también' suma el segundo juego."
+      },
+      {
+        p1: "Barrimos el patio de la casa y",
+        p2: "regamos las flores del jardín.",
+        ans: "además",
+        cat: "adicion",
+        d1: "pero",
+        d2: ["pero", "porque", "antes"],
+        hint: "Agrega una tarea extra a la limpieza.",
+        exp: "Correcto: 'además' suma otra actividad que hicieron."
+      },
+      {
+        p1: "Me gusta dibujar animales y",
+        p2: "me divierte armar figuras con plastilina.",
+        ans: "también",
+        cat: "adicion",
+        d1: "aunque",
+        d2: ["aunque", "por eso", "primero"],
+        hint: "Suma un segundo gusto divertido.",
+        exp: "Excelente: 'también' añade otra actividad que disfrutas."
+      },
+      {
+        p1: "En mi lonchera traigo una torta;",
+        p2: "mi mamá me puso un plátano dulce.",
+        ans: "además",
+        cat: "adicion",
+        d1: "pero",
+        d2: ["pero", "porque", "al final"],
+        hint: "Agrega otra comida a lo que ya hay en la lonchera.",
+        exp: "Genial: 'además' añade el plátano a la lonchera."
+      },
+      {
+        p1: "Carlos sabe andar en patineta y",
+        p2: "nada muy bien en la alberca.",
+        ans: "también",
+        cat: "adicion",
+        d1: "porque",
+        d2: ["porque", "pero", "después"],
+        hint: "Agrega otro deporte que sabe hacer Carlos.",
+        exp: "Exacto: 'también' suma la segunda habilidad."
+      },
+      {
+        p1: "El zoológico tiene leones y jirafas;",
+        p2: "hay un estanque lleno de patos.",
+        ans: "además",
+        cat: "adicion",
+        d1: "aunque",
+        d2: ["aunque", "por eso", "antes"],
+        hint: "Añade otro lugar interesante del zoológico.",
+        exp: "Muy bien: 'además' agrega más información sobre el lugar."
+      },
+      {
+        p1: "Leímos un cuento de dragones y",
+        p2: "aprendimos una adivinanza nueva.",
+        ans: "también",
+        cat: "adicion",
+        d1: "pero",
+        d2: ["pero", "porque", "primero"],
+        hint: "Suma una segunda actividad de la clase.",
+        exp: "Bien hecho: 'también' agrega la adivinanza al cuento."
+      },
+      {
+        p1: "Mi perro es muy cariñoso;",
+        p2: "siempre cuida la entrada de la casa.",
+        ans: "además",
+        cat: "adicion",
+        d1: "pero",
+        d2: ["pero", "porque", "luego"],
+        hint: "Suma otra cualidad buena del perro.",
+        exp: "Correcto: 'además' agrega una segunda cualidad."
+      },
+      {
+        p1: "En mi mochila llevo mis libros y",
+        p2: "guardo mi botella con agua.",
+        ans: "también",
+        cat: "adicion",
+        d1: "aunque",
+        d2: ["aunque", "por eso", "antes"],
+        hint: "Añade otro objeto que va dentro de la mochila.",
+        exp: "Excelente: 'también' suma la botella a los libros."
+      },
+      {
+        p1: "Ayudé a poner los platos en la mesa;",
+        p2: "doblé las servilletas para todos.",
+        ans: "además",
+        cat: "adicion",
+        d1: "pero",
+        d2: ["pero", "porque", "al final"],
+        hint: "Agrega otra forma en la que ayudaste.",
+        exp: "Muy bien: 'además' suma la segunda ayuda."
+      },
+      {
+        p1: "En el recreo platiqué con mis amigos y",
+        p2: "jugamos a las atrapadas.",
+        ans: "también",
+        cat: "adicion",
+        d1: "porque",
+        d2: ["porque", "pero", "antes"],
+        hint: "Suma el juego a la plática con tus amigos.",
+        exp: "Genial: 'también' une ambas cosas que hiciste en el recreo."
+      },
+      {
+        p1: "La biblioteca tiene cuentos con dibujos;",
+        p2: "presta libros de dinosaurios.",
+        ans: "además",
+        cat: "adicion",
+        d1: "aunque",
+        d2: ["aunque", "por eso", "primero"],
+        hint: "Agrega otro tipo de libros que hay en la biblioteca.",
+        exp: "Correcto: 'además' añade más información."
+      }
+    ];
+
+    /* ============================================================
+       BANCO DE 25 HISTORIAS CORTAS PARA 3° GRADO (NIVEL 3)
+       ============================================================ */
+    const STORIES_BANK = [
+      {
+        title: "El recreo con lluvia",
+        segs: [
+          "Sonó el timbre del recreo y salimos rápido ",
+          " queríamos jugar futbol. Pateamos el balón dos veces, ",
+          " empezó a caer una lluvia fuerte. Regresamos al salón y ",
+          " jugamos adivinanzas con la maestra."
+        ],
+        blanks: [
+          { ans: "porque", cat: "causa", hint: "Espacio 1: Explica el motivo por el que salieron rápido.", exp: "Paso 1 listo: 'porque' explica la razón." },
+          { ans: "pero", cat: "contraste", hint: "Espacio 2: La lluvia cambió el plan de jugar.", exp: "Paso 2 listo: 'pero' muestra el cambio." },
+          { ans: "después", cat: "tiempo", hint: "Espacio 3: Jugar adivinanzas pasó al entrar al salón.", exp: "Historia completa: 'después' ordena el final." }
+        ],
+        extra: "también"
+      },
+      {
+        title: "Mi perrito juguetón",
+        segs: [
+          "Hoy bañamos a mi perrito en el patio ",
+          " se había llenado de lodo en el jardín. Al principio no quería meterse al agua, ",
+          " le pusimos jabón con espuma y se quedó quieto. Lo secamos con toalla y ",
+          " le dimos una galleta de premio."
+        ],
+        blanks: [
+          { ans: "porque", cat: "causa", hint: "Espacio 1: El lodo es el motivo del baño.", exp: "Paso 1 listo: 'porque' indica la causa." },
+          { ans: "pero", cat: "contraste", hint: "Espacio 2: No quería, y luego cambió de actitud.", exp: "Paso 2 listo: 'pero' marca el contraste." },
+          { ans: "al final", cat: "tiempo", hint: "Espacio 3: La galleta fue el último paso del baño.", exp: "Historia completa: 'al final' cierra el cuento." }
+        ],
+        extra: "además"
+      },
+      {
+        title: "Un dibujo para mamá",
+        segs: [
+          "Para hacer una tarjeta especial, ",
+          " doblé una cartulina blanca a la mitad. Dibujé flores de muchos colores y ",
+          " escribí un mensaje muy bonito. Me cansé un poco la mano, ",
+          " a mi mamá le encantó el regalo."
+        ],
+        blanks: [
+          { ans: "primero", cat: "tiempo", hint: "Espacio 1: Doblar la cartulina es el paso inicial.", exp: "Paso 1 listo: 'primero' señala el comienzo." },
+          { ans: "también", cat: "adicion", hint: "Espacio 2: Agrega el mensaje al dibujo de flores.", exp: "Paso 2 listo: 'también' suma el mensaje." },
+          { ans: "pero", cat: "contraste", hint: "Espacio 3: A pesar del cansancio, el resultado fue genial.", exp: "Historia completa: 'pero' une ambas ideas." }
+        ],
+        extra: "porque"
+      },
+      {
+        title: "Tarde en el parque",
+        segs: [
+          "El domingo hizo un día muy soleado, ",
+          " fuimos en familia al parque de la colonia. Me subí a los columpios y ",
+          " corrí detrás de unas burbujas de jabón. Regresamos a casa cansados, ",
+          " nos divertimos muchísimo."
+        ],
+        blanks: [
+          { ans: "por eso", cat: "causa", hint: "Espacio 1: Ir al parque fue el resultado del buen clima.", exp: "Paso 1 listo: 'por eso' conecta el sol con el paseo." },
+          { ans: "luego", cat: "tiempo", hint: "Espacio 2: Correr por las burbujas siguió a los columpios.", exp: "Paso 2 listo: 'luego' ordena los juegos." },
+          { ans: "pero", cat: "contraste", hint: "Espacio 3: Estaban cansados, mas muy contentos.", exp: "Historia completa: 'pero' marca el contraste." }
+        ],
+        extra: "antes"
+      },
+      {
+        title: "El cumpleaños de Leo",
+        segs: [
+          "Ayer celebramos el cumpleaños de Leo con globos azules; ",
+          " pusimos música alegre en el patio. Jugamos a las sillas musicales y ",
+          " partimos un pastel de chocolate. Todos aplaudimos mucho ",
+          " Leo cumplió nueve años."
+        ],
+        blanks: [
+          { ans: "además", cat: "adicion", hint: "Espacio 1: Agrega la música a los globos.", exp: "Paso 1 listo: 'además' suma otro detalle de la fiesta." },
+          { ans: "después", cat: "tiempo", hint: "Espacio 2: El pastel vino enseguida del juego.", exp: "Paso 2 listo: 'después' ordena las actividades." },
+          { ans: "porque", cat: "causa", hint: "Espacio 3: Cumplir años es el motivo de los aplausos.", exp: "Historia completa: 'porque' indica la razón." }
+        ],
+        extra: "aunque"
+      },
+      {
+        title: "Preparando limonada",
+        segs: [
+          "Hacía mucho calor en la tarde, ",
+          " mi papá y yo preparamos agua de limón. Lavamos las manos ",
+          " de cortar los limones frescos. Agregamos azúcar, revolvimos bien y ",
+          " pusimos unos cubitos de hielo."
+        ],
+        blanks: [
+          { ans: "por eso", cat: "causa", hint: "Espacio 1: Hacer limonada fue el resultado del calor.", exp: "Paso 1 listo: 'por eso' muestra la consecuencia." },
+          { ans: "antes", cat: "tiempo", hint: "Espacio 2: Lavarse las manos va previo a cortar.", exp: "Paso 2 listo: 'antes' señala el orden correcto." },
+          { ans: "al final", cat: "tiempo", hint: "Espacio 3: Poner el hielo fue el último paso.", exp: "Historia completa: 'al final' termina la receta." }
+        ],
+        extra: "pero"
+      },
+      {
+        title: "El gatito curioso",
+        segs: [
+          "Mi gato se acercó despacio a una caja de cartón ",
+          " escuchó un ruido suave adentro. Metió la patita con cuidado, ",
+          " solo encontró una pelota de estambre. Jugó con ella un buen rato y ",
+          " se quedó dormido dentro de la caja."
+        ],
+        blanks: [
+          { ans: "porque", cat: "causa", hint: "Espacio 1: El ruido es la razón por la que se acercó.", exp: "Paso 1 listo: 'porque' explica su curiosidad." },
+          { ans: "pero", cat: "contraste", hint: "Espacio 2: Pensaba ver algo extraño y era solo una pelota.", exp: "Paso 2 listo: 'pero' muestra la sorpresa." },
+          { ans: "después", cat: "tiempo", hint: "Espacio 3: Dormirse pasó al terminar de jugar.", exp: "Historia completa: 'después' ordena el cierre." }
+        ],
+        extra: "también"
+      },
+      {
+        title: "Visita al zoológico",
+        segs: [
+          "Hoy visitamos el zoológico y vimos elefantes enormes; ",
+          " conocimos a dos jirafas muy altas. Caminamos por muchos senderos, ",
+          " nadie se quejó del cansancio. Tomamos muchas fotos ",
+          " queríamos recordar este paseo tan bonito."
+        ],
+        blanks: [
+          { ans: "también", cat: "adicion", hint: "Espacio 1: Suma las jirafas a los elefantes.", exp: "Paso 1 listo: 'también' añade otros animales." },
+          { ans: "pero", cat: "contraste", hint: "Espacio 2: Caminaron mucho, mas nadie se quejó.", exp: "Paso 2 listo: 'pero' expresa el contraste." },
+          { ans: "porque", cat: "causa", hint: "Espacio 3: Recordar el paseo es el motivo de tomar fotos.", exp: "Historia completa: 'porque' indica la causa." }
+        ],
+        extra: "primero"
+      },
+      {
+        title: "El semillero de frijol",
+        segs: [
+          "Para el experimento de ciencias, ",
+          " colocamos algodón húmedo dentro de un frasco. Pusimos tres frijoles encima y ",
+          " dejamos el frasco cerca de la ventana. Tardaron varios días en abrirse, ",
+          " les salieron unas raíces muy verdes."
+        ],
+        blanks: [
+          { ans: "primero", cat: "tiempo", hint: "Espacio 1: Poner el algodón es el primer paso.", exp: "Paso 1 listo: 'primero' inicia el experimento." },
+          { ans: "luego", cat: "tiempo", hint: "Espacio 2: Llevar el frasco a la ventana sigue enseguida.", exp: "Paso 2 listo: 'luego' ordena los pasos." },
+          { ans: "pero", cat: "contraste", hint: "Espacio 3: Tardaron, mas sí lograron brotar.", exp: "Historia completa: 'pero' señala el buen resultado." }
+        ],
+        extra: "por eso"
+      },
+      {
+        title: "Aprender a patinar",
+        segs: [
+          "El sábado me puse mis patines nuevos y ",
+          " me abroché las rodilleras para cuidarme. Me caí dos veces al inicio, ",
+          " me levanté con una gran sonrisa. Practiqué media hora y ",
+          " logré avanzar sin soltarme del equilibrio."
+        ],
+        blanks: [
+          { ans: "también", cat: "adicion", hint: "Espacio 1: Suma las rodilleras a los patines.", exp: "Paso 1 listo: 'también' añade el equipo de protección." },
+          { ans: "pero", cat: "contraste", hint: "Espacio 2: Aunque se cayó, siguió con buena actitud.", exp: "Paso 2 listo: 'pero' marca el contraste." },
+          { ans: "al final", cat: "tiempo", hint: "Espacio 3: Lograr avanzar fue el cierre de la práctica.", exp: "Historia completa: 'al final' concluye el logro." }
+        ],
+        extra: "porque"
+      },
+      {
+        title: "La mochila ordenada",
+        segs: [
+          "Siempre preparo mi mochila por la noche ",
+          " de irme a dormir. Guardo mis libretas de español y ",
+          " reviso que mi lápiz tenga buena punta. Así duermo tranquilo ",
+          " sé que no olvidaré nada en la mañana."
+        ],
+        blanks: [
+          { ans: "antes", cat: "tiempo", hint: "Espacio 1: Preparar la mochila pasa previo a dormir.", exp: "Paso 1 listo: 'antes' marca el momento correcto." },
+          { ans: "además", cat: "adicion", hint: "Espacio 2: Agrega revisar el lápiz a guardar libretas.", exp: "Paso 2 listo: 'además' suma otra acción." },
+          { ans: "porque", cat: "causa", hint: "Espacio 3: No olvidar nada es la razón de dormir tranquilo.", exp: "Historia completa: 'porque' aclara el motivo." }
+        ],
+        extra: "pero"
+      },
+      {
+        title: "El papalote rojo",
+        segs: [
+          "Hacía un viento muy agradable en la colina, ",
+          " sacamos nuestro papalote rojo. Corrimos por el pasto con la cuerda, ",
+          " al principio solo daba vueltitas bajitas. Corrimos un poco más fuerte y ",
+          " subió muy alto cerca de las nubes."
+        ],
+        blanks: [
+          { ans: "por eso", cat: "causa", hint: "Espacio 1: Sacar el papalote fue resultado del buen viento.", exp: "Paso 1 listo: 'por eso' une el viento con el juego." },
+          { ans: "pero", cat: "contraste", hint: "Espacio 2: Corrieron, mas no subía todavía.", exp: "Paso 2 listo: 'pero' señala la dificultad inicial." },
+          { ans: "después", cat: "tiempo", hint: "Espacio 3: Subir alto ocurrió enseguida de correr más.", exp: "Historia completa: 'después' ordena el final." }
+        ],
+        extra: "también"
+      },
+      {
+        title: "Un cuento antes de dormir",
+        segs: [
+          "Mi abuelo nos leyó un cuento de piratas y ",
+          " hizo las voces chistosas de cada personaje. Ya teníamos sueño, ",
+          " quisimos escuchar hasta la última página. Le dimos un abrazo fuerte ",
+          " nos encanta pasar tiempo con él."
+        ],
+        blanks: [
+          { ans: "además", cat: "adicion", hint: "Espacio 1: Agrega las voces chistosas a la lectura.", exp: "Paso 1 listo: 'además' suma ese detalle divertido." },
+          { ans: "aunque", cat: "contraste", hint: "Espacio 2: El sueño no impidió que quisieran seguir oyendo.", exp: "Paso 2 listo: 'aunque' marca el contraste." },
+          { ans: "porque", cat: "causa", hint: "Espacio 3: Quererlo mucho es el motivo del abrazo.", exp: "Historia completa: 'porque' explica la razón." }
+        ],
+        extra: "primero"
+      },
+      {
+        title: "El día de la pintura",
+        segs: [
+          "En clase de arte pintamos un arcoíris grande; ",
+          " dibujamos un sol sonriente en la esquina. Se me manchó un dedo de azul, ",
+          " me lavé rápido con agua y jabón. Dejamos secar las hojas y ",
+          " las pegamos en el periódico mural."
+        ],
+        blanks: [
+          { ans: "también", cat: "adicion", hint: "Espacio 1: Agrega el sol al arcoíris.", exp: "Paso 1 listo: 'también' suma el segundo dibujo." },
+          { ans: "por eso", cat: "causa", hint: "Espacio 2: Lavarse fue el resultado de mancharse.", exp: "Paso 2 listo: 'por eso' indica la consecuencia." },
+          { ans: "al final", cat: "tiempo", hint: "Espacio 3: Pegarlas en el mural fue el último paso.", exp: "Historia completa: 'al final' cierra la clase." }
+        ],
+        extra: "aunque"
+      },
+      {
+        title: "Buscando el tesoro",
+        segs: [
+          "Mis amigos escondieron un cofre de dulces en el patio ",
+          " jugábamos a los exploradores. Seguimos las pistas del mapa, ",
+          " una flecha estaba escondida detrás de una maceta. Buscamos con paciencia y ",
+          " encontramos el cofre lleno de chocolates."
+        ],
+        blanks: [
+          { ans: "porque", cat: "causa", hint: "Espacio 1: El juego de exploradores es el motivo del cofre.", exp: "Paso 1 listo: 'porque' explica la razón." },
+          { ans: "pero", cat: "contraste", hint: "Espacio 2: Había una flecha difícil de ver.", exp: "Paso 2 listo: 'pero' muestra el pequeño obstáculo." },
+          { ans: "al final", cat: "tiempo", hint: "Espacio 3: Hallar el cofre cierra la aventura.", exp: "Historia completa: 'al final' concluye la búsqueda." }
+        ],
+        extra: "antes"
+      },
+      {
+        title: "La torta de jamón",
+        segs: [
+          "Para preparar mi merienda, ",
+          " partí el bolillo por la mitad con ayuda de mi mamá. Puse jamón y queso, ",
+          " agregué unas rebanadas de tomate fresco. Me la comí toda ",
+          " quedó riquísima."
+        ],
+        blanks: [
+          { ans: "primero", cat: "tiempo", hint: "Espacio 1: Partir el bolillo es el primer paso.", exp: "Paso 1 listo: 'primero' marca el comienzo." },
+          { ans: "también", cat: "adicion", hint: "Espacio 2: Suma el tomate a los demás ingredientes.", exp: "Paso 2 listo: 'también' añade un ingrediente más." },
+          { ans: "porque", cat: "causa", hint: "Espacio 3: Estar rica es la razón de terminarla toda.", exp: "Historia completa: 'porque' explica el motivo." }
+        ],
+        extra: "pero"
+      },
+      {
+        title: "El castillo de arena",
+        segs: [
+          "Fuimos a la playa con cubetas y palitas ",
+          " queríamos hacer un castillo gigante. Construimos cuatro torres altas, ",
+          " una ola traviesa mojó la entrada. No nos rendimos y ",
+          " levantamos una muralla más fuerte."
+        ],
+        blanks: [
+          { ans: "porque", cat: "causa", hint: "Espacio 1: Hacer el castillo explica por qué llevaron cubetas.", exp: "Paso 1 listo: 'porque' indica el motivo." },
+          { ans: "pero", cat: "contraste", hint: "Espacio 2: La ola fue un imprevisto en la construcción.", exp: "Paso 2 listo: 'pero' marca el contraste." },
+          { ans: "luego", cat: "tiempo", hint: "Espacio 3: Levantar la muralla pasó enseguida.", exp: "Historia completa: 'luego' ordena la acción." }
+        ],
+        extra: "además"
+      },
+      {
+        title: "Limpiando el salón",
+        segs: [
+          "El viernes terminamos temprano las actividades, ",
+          " ayudamos a dejar limpio el salón. Recogimos los papelitos del piso y ",
+          " acomodamos las sillas en filas derechitas. La maestra nos dio una estrella ",
+          " trabajamos muy bien en equipo."
+        ],
+        blanks: [
+          { ans: "por eso", cat: "causa", hint: "Espacio 1: Limpiar fue el resultado de terminar temprano.", exp: "Paso 1 listo: 'por eso' muestra la consecuencia." },
+          { ans: "además", cat: "adicion", hint: "Espacio 2: Suma acomodar sillas a recoger papeles.", exp: "Paso 2 listo: 'además' agrega otra tarea." },
+          { ans: "porque", cat: "causa", hint: "Espacio 3: Trabajar en equipo es la razón de la estrella.", exp: "Historia completa: 'porque' explica el premio." }
+        ],
+        extra: "aunque"
+      },
+      {
+        title: "El nido en el árbol",
+        segs: [
+          "Vimos dos pajaritos juntando ramitas en el patio ",
+          " estaban construyendo su nido. Hablamos en voz bajita ",
+          " no queríamos asustarlos. Pasaron unos días y ",
+          " escuchamos cantar a tres polluelos."
+        ],
+        blanks: [
+          { ans: "porque", cat: "causa", hint: "Espacio 1: Hacer el nido explica por qué juntaban ramas.", exp: "Paso 1 listo: 'porque' indica el motivo." },
+          { ans: "por eso", cat: "causa", hint: "Espacio 2: No asustarlos se conecta con hablar bajito... revisa: 'Hablamos en voz bajita...'.", exp: "Paso 2 listo." },
+          { ans: "después", cat: "tiempo", hint: "Espacio 3: Escuchar a los polluelos pasó días más tarde.", exp: "Historia completa: 'después' indica el paso del tiempo." }
+        ],
+        extra: "pero"
+      },
+      {
+        title: "Noche de estrellas",
+        segs: [
+          "Salimos a la terraza con una cobija ",
+          " el cielo estaba despejado y brillante. Vimos la Luna redonda y ",
+          " contamos muchas estrellas fugaces. Hacía un poco de viento fresco, ",
+          " nos quedamos mirando el cielo un buen rato."
+        ],
+        blanks: [
+          { ans: "porque", cat: "causa", hint: "Espacio 1: El cielo despejado es la razón de salir.", exp: "Paso 1 listo: 'porque' aclara el motivo." },
+          { ans: "también", cat: "adicion", hint: "Espacio 2: Suma las estrellas a la Luna.", exp: "Paso 2 listo: 'también' añade lo otro que vieron." },
+          { ans: "aunque", cat: "contraste", hint: "Espacio 3: El viento fresco no hizo que se metieran.", exp: "Historia completa: 'aunque' muestra el contraste." }
+        ],
+        extra: "primero"
+      },
+      {
+        title: "El conejo blanco",
+        segs: [
+          "En la granja alimenté a un conejo blanco y ",
+          " acaricié sus orejas suaves. Quise darle una zanahoria grande, ",
+          " el conejo prefirió comer hojitas de lechuga. Nos despedimos con cariño ",
+          " de subirnos al camión de regreso."
+        ],
+        blanks: [
+          { ans: "luego", cat: "tiempo", hint: "Espacio 1: Acariciarlo ocurrió enseguida de alimentarlo.", exp: "Paso 1 listo: 'luego' ordena las acciones." },
+          { ans: "pero", cat: "contraste", hint: "Espacio 2: Le ofreció zanahoria, mas prefirió lechuga.", exp: "Paso 2 listo: 'pero' marca la diferencia." },
+          { ans: "antes", cat: "tiempo", hint: "Espacio 3: Despedirse pasó previo a subir al camión.", exp: "Historia completa: 'antes' ubica el momento." }
+        ],
+        extra: "por eso"
+      },
+      {
+        title: "La biblioteca del aula",
+        segs: [
+          "Me encanta el rincón de lectura ",
+          " tiene cuentos muy divertidos con dibujos. Hoy elegí un libro sobre el mar y ",
+          " le presté uno de dinosaurios a mi amigo. Leímos en silencio ",
+          " el recreo ya estaba por empezar."
+        ],
+        blanks: [
+          { ans: "porque", cat: "causa", hint: "Espacio 1: Los cuentos divertidos explican por qué le encanta.", exp: "Paso 1 listo: 'porque' señala la causa." },
+          { ans: "además", cat: "adicion", hint: "Espacio 2: Suma prestar un libro a elegir el suyo.", exp: "Paso 2 listo: 'además' agrega otra acción." },
+          { ans: "aunque", cat: "contraste", hint: "Espacio 3: Casi tocaba el recreo, y aun así leyeron tranquilos.", exp: "Historia completa: 'aunque' expresa el contraste." }
+        ],
+        extra: "después"
+      },
+      {
+        title: "Mi bicicleta nueva",
+        segs: [
+          "Me regalaron una bicicleta verde, ",
+          " salí corriendo al patio para probarla. Me puse el casco ",
+          " de subirme al asiento. Al principio pedaleé despacio y ",
+          " di cinco vueltas completas sin detenerme."
+        ],
+        blanks: [
+          { ans: "por eso", cat: "causa", hint: "Espacio 1: Salir a probarla fue el resultado del regalo.", exp: "Paso 1 listo: 'por eso' conecta el regalo con la emoción." },
+          { ans: "antes", cat: "tiempo", hint: "Espacio 2: El casco se pone previo a subirse.", exp: "Paso 2 listo: 'antes' marca la regla de seguridad." },
+          { ans: "después", cat: "tiempo", hint: "Espacio 3: Dar cinco vueltas vino al tomar confianza.", exp: "Historia completa: 'después' ordena el avance." }
+        ],
+        extra: "pero"
+      },
+      {
+        title: "El ensayo de música",
+        segs: [
+          "Practicamos la canción con panderos y ",
+          " tocamos unas maracas de colores. Nos equivocamos una vez en el coro, ",
+          " volvimos a empezar con mucha alegría. Ensayamos tres veces y ",
+          " nos salió con un ritmo perfecto."
+        ],
+        blanks: [
+          { ans: "también", cat: "adicion", hint: "Espacio 1: Suma las maracas a los panderos.", exp: "Paso 1 listo: 'también' añade el otro instrumento." },
+          { ans: "pero", cat: "contraste", hint: "Espacio 2: Se equivocaron, mas no se desanimaron.", exp: "Paso 2 listo: 'pero' señala la buena actitud." },
+          { ans: "al final", cat: "tiempo", hint: "Espacio 3: Que saliera perfecta fue el resultado final.", exp: "Historia completa: 'al final' cierra el ensayo." }
+        ],
+        extra: "porque"
+      },
+      {
+        title: "El arcoíris de la tarde",
+        segs: [
+          "Llovió un ratito y salió el sol al mismo tiempo, ",
+          " apareció un arcoíris enorme en el cielo. Llamé a mi hermana para verlo y ",
+          " hicimos un dibujo con sus siete colores. Duró pocos minutos en el cielo, ",
+          " nunca olvidaremos lo bonito que brillaba."
+        ],
+        blanks: [
+          { ans: "por eso", cat: "causa", hint: "Espacio 1: El arcoíris fue el resultado de lluvia y sol.", exp: "Paso 1 listo: 'por eso' explica por qué apareció." },
+          { ans: "luego", cat: "tiempo", hint: "Espacio 2: Hacer el dibujo vino enseguida de llamarla.", exp: "Paso 2 listo: 'luego' ordena las acciones." },
+          { ans: "pero", cat: "contraste", hint: "Espacio 3: Duró poquito, mas lo recordarán siempre.", exp: "Historia completa: 'pero' destaca el contraste." }
+        ],
+        extra: "antes"
+      }
+    ];
+
+    // Ajuste preciso en la historia "El nido en el árbol" para evitar repetir 'porque'
+    STORIES_BANK[18] = {
+      title: "El nido en el árbol",
+      segs: [
+        "Vimos dos pajaritos juntando ramitas en el patio ",
+        " estaban construyendo su nido. No queríamos asustarlos, ",
+        " hablamos siempre en voz bajita. Pasaron unos días y ",
+        " escuchamos cantar a tres polluelos."
+      ],
+      blanks: [
+        { ans: "porque", cat: "causa", hint: "Espacio 1: Hacer el nido explica por qué juntaban ramas.", exp: "Paso 1 listo: 'porque' indica el motivo." },
+        { ans: "por eso", cat: "causa", hint: "Espacio 2: Hablar bajito fue el resultado de no querer asustarlos.", exp: "Paso 2 listo: 'por eso' muestra la consecuencia." },
+        { ans: "después", cat: "tiempo", hint: "Espacio 3: Escuchar a los polluelos pasó días más tarde.", exp: "Historia completa: 'después' indica el paso del tiempo." }
+      ],
+      extra: "pero"
+    };
+
+    /* ============================================================
+       ESTADO DEL JUEGO
+       ============================================================ */
+    let currentLevel = 1;
+    let pool = [];
+    let currentIndex = 0;
+    let score = 0;
+    let totalQuestions = 0;
+    let hadMistakeOnCurrent = false;
+    let currentBlankIndex = 0; // Solo para Nivel 3
+
+    /* ============================================================
+       UTILIDADES
+       ============================================================ */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function playTone(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === "ok") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.22);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.22);
+        } else if (type === "err") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.linearRampToValueAtTime(175, ctx.currentTime + 0.15);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.18);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.18);
+        }
+      } catch (e) {}
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+
+      const isHome = (id === "screen-home");
+      const isGame = (id === "screen-game");
+
+      document.getElementById("btn-aula-magica").style.display = isHome ? "inline-flex" : "none";
+      document.getElementById("btn-regreso-menu").style.display = isHome ? "none" : "inline-flex";
+      document.getElementById("btn-open-guide").style.display = isGame ? "inline-flex" : "none";
+    }
+
+    function toggleGuideModal(open) {
+      document.getElementById("guide-modal").classList.toggle("open", open);
+    }
+
+    function goHome() {
+      toggleGuideModal(false);
+      showScreen("screen-home");
+    }
+
+    /* ============================================================
+       INICIO Y RENDERIZADO DE NIVELES
+       ============================================================ */
+    function startLevel(level) {
+      currentLevel = level;
+      currentIndex = 0;
+      score = 0;
+
+      if (level === 1 || level === 2) {
+        pool = shuffleArray(SENTENCES_BANK).slice(0, QUESTIONS_PER_ROUND);
+        totalQuestions = pool.length;
+      } else {
+        pool = shuffleArray(STORIES_BANK).slice(0, STORIES_PER_ROUND);
+        totalQuestions = pool.reduce((acc, s) => acc + s.blanks.length, 0);
+      }
+
+      document.getElementById("hud-level").textContent = "Nivel " + level;
+      showScreen("screen-game");
+      renderCurrentItem();
+    }
+
+    function renderCurrentItem() {
+      hadMistakeOnCurrent = false;
+      currentBlankIndex = 0;
+
+      const feedbackBox = document.getElementById("feedback-box");
+      feedbackBox.className = "feedback-box";
+      document.getElementById("btn-next").style.display = "none";
+
+      const totalSteps = pool.length;
+      const prefix = (currentLevel === 3) ? "Historia " : "Oración ";
+      document.getElementById("hud-progress").textContent = prefix + (currentIndex + 1) + " / " + totalSteps;
+      document.getElementById("hud-score").textContent = "Puntos: " + score;
+      document.getElementById("progress-fill").style.width = ((currentIndex / totalSteps) * 100) + "%";
+
+      if (currentLevel === 3) {
+        renderStoryItem(pool[currentIndex]);
+      } else {
+        renderSingleItem(pool[currentIndex]);
+      }
+    }
+
+    function renderSingleItem(item) {
+      document.getElementById("story-title").style.display = "none";
+      const box = document.getElementById("sentence-box");
+      box.className = "sentence-box";
+      box.innerHTML = `${item.p1} <span id="slot-0" class="bridge-slot active-slot">___</span> ${item.p2}`;
+
+      document.getElementById("options-label").textContent = "Toca el conector que mejor une la idea:";
+      const grid = document.getElementById("options-grid");
+      grid.innerHTML = "";
+
+      const opts = (currentLevel === 1)
+        ? [item.ans, item.d1]
+        : [item.ans, ...item.d2];
+
+      shuffleArray(opts).forEach(word => {
+        const btn = document.createElement("button");
+        btn.className = "chip-btn";
+        btn.textContent = word;
+        btn.onclick = () => checkSingleAnswer(word, btn, item);
+        grid.appendChild(btn);
+      });
+    }
+
+    function checkSingleAnswer(word, btn, item) {
+      if (word === item.ans) {
+        playTone("ok");
+        const slot = document.getElementById("slot-0");
+        slot.textContent = word;
+        slot.className = "bridge-slot filled " + item.cat;
+
+        score += hadMistakeOnCurrent ? 5 : 10;
+        document.getElementById("hud-score").textContent = "Puntos: " + score;
+
+        document.querySelectorAll(".chip-btn").forEach(b => b.disabled = true);
+        showFeedback("correct", item.exp);
+        document.getElementById("btn-next").style.display = "inline-flex";
+      } else {
+        playTone("err");
+        hadMistakeOnCurrent = true;
+        btn.classList.remove("shake");
+        void btn.offsetWidth;
+        btn.classList.add("shake");
+        showFeedback("hint", item.hint);
+      }
+    }
+
+    function renderStoryItem(story) {
+      const titleEl = document.getElementById("story-title");
+      titleEl.textContent = story.title;
+      titleEl.style.display = "block";
+
+      const box = document.getElementById("sentence-box");
+      box.className = "sentence-box story-mode";
+
+      let html = "";
+      for (let i = 0; i < story.segs.length; i++) {
+        html += story.segs[i];
+        if (i < story.blanks.length) {
+          const activeClass = (i === 0) ? "active-slot" : "";
+          html += `<span id="slot-${i}" class="bridge-slot ${activeClass}">(${i + 1}) ___</span>`;
+        }
+      }
+      box.innerHTML = html;
+
+      document.getElementById("options-label").textContent = "Elige el conector para el espacio (1):";
+      const grid = document.getElementById("options-grid");
+      grid.innerHTML = "";
+
+      const opts = [
+        story.blanks[0].ans,
+        story.blanks[1].ans,
+        story.blanks[2].ans,
+        story.extra
+      ];
+
+      shuffleArray(opts).forEach(word => {
+        const btn = document.createElement("button");
+        btn.className = "chip-btn";
+        btn.textContent = word;
+        btn.onclick = () => checkStoryAnswer(word, btn, story);
+        grid.appendChild(btn);
+      });
+    }
+
+    function checkStoryAnswer(word, btn, story) {
+      const blank = story.blanks[currentBlankIndex];
+
+      if (word === blank.ans) {
+        playTone("ok");
+        const slot = document.getElementById("slot-" + currentBlankIndex);
+        slot.textContent = word;
+        slot.className = "bridge-slot filled " + blank.cat;
+
+        btn.disabled = true;
+        score += hadMistakeOnCurrent ? 5 : 10;
+        document.getElementById("hud-score").textContent = "Puntos: " + score;
+
+        showFeedback("correct", blank.exp);
+        hadMistakeOnCurrent = false;
+        currentBlankIndex++;
+
+        if (currentBlankIndex < story.blanks.length) {
+          const nextSlot = document.getElementById("slot-" + currentBlankIndex);
+          nextSlot.classList.add("active-slot");
+          document.getElementById("options-label").textContent =
+            "Ahora elige el conector para el espacio (" + (currentBlankIndex + 1) + "):";
+        } else {
+          document.querySelectorAll(".chip-btn").forEach(b => b.disabled = true);
+          document.getElementById("options-label").textContent = "Historia terminada. Léela completa para comprobar cómo suena.";
+          document.getElementById("btn-next").style.display = "inline-flex";
+        }
+      } else {
+        playTone("err");
+        hadMistakeOnCurrent = true;
+        btn.classList.remove("shake");
+        void btn.offsetWidth;
+        btn.classList.add("shake");
+        showFeedback("hint", blank.hint);
+      }
+    }
+
+    function showFeedback(type, message) {
+      const box = document.getElementById("feedback-box");
+      const icon = document.getElementById("feedback-icon");
+      const text = document.getElementById("feedback-text");
+
+      box.className = "feedback-box show " + type;
+      text.textContent = message;
+
+      if (type === "correct") {
+        icon.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`;
+      } else {
+        icon.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+      }
+    }
+
+    function nextItem() {
+      currentIndex++;
+      if (currentIndex < pool.length) {
+        renderCurrentItem();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      document.getElementById("progress-fill").style.width = "100%";
+      showScreen("screen-results");
+
+      const maxScore = totalQuestions * 10;
+      const pct = Math.round((score / maxScore) * 100);
+      const starsCount = pct >= 90 ? 3 : pct >= 65 ? 2 : 1;
+
+      const starsRow = document.getElementById("stars-row");
+      starsRow.innerHTML = "";
+      for (let i = 1; i <= 3; i++) {
+        const filled = i <= starsCount;
+        starsRow.innerHTML += `
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="${filled ? '#f59e0b' : '#e2e8f0'}" stroke="${filled ? '#d97706' : '#cbd5e1'}" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>`;
+      }
+
+      document.getElementById("results-title").textContent =
+        starsCount === 3 ? "Dominaste los conectores" :
+        starsCount === 2 ? "Muy buen trabajo" : "Buen intento, sigue practicando";
+
+      document.getElementById("results-score").textContent = `Puntaje: ${score} / ${maxScore} (${pct}%)`;
+      document.getElementById("results-msg").textContent =
+        currentLevel < 3
+          ? "Ya puedes pasar al siguiente reto o repetir este nivel con nuevas oraciones al azar."
+          : "Completaste las historias en cadena. Puedes jugar de nuevo para descubrir otros cuentos.";
+
+      document.getElementById("btn-next-level").style.display = (currentLevel < 3) ? "inline-flex" : "none";
+    }
+  </script>
+</body>
+</html>
