@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Puente de Ideas - Conectores 5° Grado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Paleta principal 5° Grado (Morado) */
+      --tema-claro: #c084fc;
+      --tema-medio: #9333ea;
+      --tema-oscuro: #6b21a8;
+      --tema-borde-suave: #e9d5ff;
+      --tema-superficie: #f3e8ff;
+      --fondo-arriba: #f3e8ff;
+      --fondo-abajo: #faf5ff;
+      --texto-oscuro: #0f172a;
+      --texto-suave: #475569;
+      --blanco: #ffffff;
+
+      /* Colores por familia de conectores */
+      --cat-tiempo: #0284c7;
+      --cat-tiempo-borde: #0369a1;
+      --cat-tiempo-bg: #e0f2fe;
+
+      --cat-causa: #16a34a;
+      --cat-causa-borde: #15803d;
+      --cat-causa-bg: #dcfce7;
+
+      --cat-contraste: #ea580c;
+      --cat-contraste-borde: #c2410c;
+      --cat-contraste-bg: #ffedd5;
+
+      --cat-adicion: #9333ea;
+      --cat-adicion-borde: #7e22ce;
+      --cat-adicion-bg: #f3e8ff;
+
+      --exito: #16a34a;
+      --error: #dc2626;
+      --oro: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Fredoka', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--fondo-arriba) 0%, var(--fondo-abajo) 100%);
+      color: var(--texto-oscuro);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px;
+    }
+
+    /* Barra superior persistente */
+    .top-bar {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-3d {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      user-select: none;
+    }
+
+    .btn-3d:active {
+      transform: translateY(4px);
+    }
+
+    .btn-tema {
+      background: linear-gradient(180deg, var(--tema-claro) 0%, var(--tema-medio) 100%);
+      color: var(--blanco);
+      border-bottom: 5px solid var(--tema-oscuro);
+      padding: 10px 18px;
+      font-size: 1rem;
+    }
+
+    .btn-tema:active {
+      border-bottom-width: 1px;
+      margin-top: 4px;
+    }
+
+    .btn-blanco {
+      background: var(--blanco);
+      color: var(--tema-oscuro);
+      border: 2px solid var(--tema-claro);
+      border-bottom: 5px solid var(--tema-medio);
+      padding: 9px 16px;
+      font-size: 0.95rem;
+    }
+
+    .btn-blanco:active {
+      border-bottom-width: 2px;
+      margin-top: 3px;
+    }
+
+    .btn-accion {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      color: var(--blanco);
+      border-bottom: 5px solid #15803d;
+      padding: 12px 24px;
+      font-size: 1.1rem;
+    }
+
+    .btn-accion:active {
+      border-bottom-width: 1px;
+      margin-top: 4px;
+    }
+
+    /* Encabezado principal */
+    .hero-header {
+      width: 100%;
+      max-width: 820px;
+      background: linear-gradient(135deg, var(--tema-claro) 0%, var(--tema-medio) 100%);
+      border-bottom: 6px solid var(--tema-oscuro);
+      border-radius: 24px;
+      padding: 20px 18px;
+      text-align: center;
+      color: var(--blanco);
+      box-shadow: 0 10px 24px rgba(107, 33, 168, 0.22);
+      margin-bottom: 18px;
+    }
+
+    .hero-header h1 {
+      font-family: 'Lilita One', cursive, sans-serif;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      letter-spacing: 0.6px;
+      text-shadow: 0 3px 0 var(--tema-oscuro);
+      margin-bottom: 6px;
+    }
+
+    .hero-header p {
+      font-size: clamp(0.95rem, 2.6vw, 1.12rem);
+      font-weight: 500;
+      opacity: 0.96;
+    }
+
+    /* Contenedor de pantallas */
+    .app-card {
+      width: 100%;
+      max-width: 820px;
+      background: var(--blanco);
+      border: 3px solid var(--tema-borde-suave);
+      border-bottom: 6px solid var(--tema-claro);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 10px 25px rgba(107, 33, 168, 0.1);
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Guía rápida de categorías */
+    .section-title {
+      font-family: 'Lilita One', cursive, sans-serif;
+      color: var(--tema-oscuro);
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .guide-card {
+      border-radius: 18px;
+      padding: 14px 12px;
+      cursor: pointer;
+      text-align: left;
+      border: 2px solid transparent;
+      border-bottom-width: 5px;
+      transition: transform 0.12s ease;
+    }
+
+    .guide-card:active {
+      transform: translateY(3px);
+    }
+
+    .guide-card h3 {
+      font-family: 'Lilita One', cursive, sans-serif;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .guide-card .words {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .guide-card .example {
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 7px 9px;
+      border-radius: 10px;
+      color: var(--texto-oscuro);
+      display: none;
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+
+    .guide-card.open .example {
+      display: block;
+    }
+
+    .guide-card .tap-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .cat-tiempo { background: var(--cat-tiempo-bg); border-color: var(--cat-tiempo); border-bottom-color: var(--cat-tiempo-borde); color: var(--cat-tiempo-borde); }
+    .cat-causa { background: var(--cat-causa-bg); border-color: var(--cat-causa); border-bottom-color: var(--cat-causa-borde); color: var(--cat-causa-borde); }
+    .cat-contraste { background: var(--cat-contraste-bg); border-color: var(--cat-contraste); border-bottom-color: var(--cat-contraste-borde); color: var(--cat-contraste-borde); }
+    .cat-adicion { background: var(--cat-adicion-bg); border-color: var(--cat-adicion); border-bottom-color: var(--cat-adicion-borde); color: var(--cat-adicion-borde); }
+
+    /* Selector de niveles */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .level-btn {
+      background: linear-gradient(180deg, #faf5ff 0%, #f3e8ff 100%);
+      border: 3px solid var(--tema-claro);
+      border-bottom: 6px solid var(--tema-oscuro);
+      border-radius: 20px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--texto-oscuro);
+      font-family: 'Fredoka', sans-serif;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .level-btn:hover {
+      background: linear-gradient(180deg, #f3e8ff 0%, #e9d5ff 100%);
+    }
+
+    .level-btn:active {
+      transform: translateY(4px);
+    }
+
+    .level-badge {
+      display: inline-block;
+      background: var(--tema-medio);
+      color: var(--blanco);
+      font-family: 'Lilita One', cursive, sans-serif;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .level-btn h3 {
+      font-family: 'Lilita One', cursive, sans-serif;
+      color: var(--tema-oscuro);
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .level-btn p {
+      font-size: 0.95rem;
+      color: var(--texto-suave);
+      line-height: 1.35;
+    }
+
+    /* HUD de juego */
+    .game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed var(--tema-borde-suave);
+    }
+
+    .hud-pill {
+      background: var(--tema-superficie);
+      color: var(--tema-oscuro);
+      border: 2px solid var(--tema-claro);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 2px solid #cbd5e1;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--tema-claro), var(--tema-medio));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Zona del puente (oración) */
+    .story-title {
+      font-family: 'Lilita One', cursive, sans-serif;
+      color: var(--tema-oscuro);
+      text-align: center;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .sentence-box {
+      background: #f8fafc;
+      border: 3px solid var(--tema-borde-suave);
+      border-radius: 20px;
+      padding: 24px 18px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: clamp(1.2rem, 3.4vw, 1.55rem);
+      font-weight: 600;
+      line-height: 1.75;
+      color: var(--texto-oscuro);
+    }
+
+    .sentence-box.story-mode {
+      text-align: left;
+      font-size: clamp(1.12rem, 3vw, 1.35rem);
+      line-height: 1.9;
+    }
+
+    .bridge-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 126px;
+      padding: 2px 14px;
+      margin: 0 5px;
+      border-radius: 12px;
+      border: 3px dashed var(--tema-medio);
+      background: var(--tema-superficie);
+      color: var(--tema-oscuro);
+      font-weight: 700;
+      vertical-align: middle;
+      transition: all 0.2s ease;
+    }
+
+    .bridge-slot.active-slot {
+      border-style: solid;
+      box-shadow: 0 0 0 4px rgba(192, 132, 252, 0.45);
+      animation: pulseSlot 1.4s infinite;
+    }
+
+    @keyframes pulseSlot {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .bridge-slot.filled {
+      border-style: solid;
+      color: var(--blanco);
+      animation: popIn 0.25s ease;
+    }
+
+    .bridge-slot.filled.tiempo { background: var(--cat-tiempo); border-color: var(--cat-tiempo-borde); }
+    .bridge-slot.filled.causa { background: var(--cat-causa); border-color: var(--cat-causa-borde); }
+    .bridge-slot.filled.contraste { background: var(--cat-contraste); border-color: var(--cat-contraste-borde); }
+    .bridge-slot.filled.adicion { background: var(--cat-adicion); border-color: var(--cat-adicion-borde); }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    /* Fichas de conectores */
+    .options-label {
+      text-align: center;
+      font-weight: 600;
+      color: var(--texto-suave);
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .chip-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.05rem, 2.8vw, 1.25rem);
+      font-weight: 700;
+      padding: 13px 20px;
+      min-width: 145px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
+      color: var(--tema-oscuro);
+      border: 3px solid var(--tema-claro);
+      border-bottom: 6px solid var(--tema-medio);
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .chip-btn:hover:not(:disabled) {
+      background: var(--tema-superficie);
+    }
+
+    .chip-btn:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+
+    .chip-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .chip-btn.shake {
+      animation: shake 0.38s ease;
+      border-color: var(--error);
+      border-bottom-color: #991b1b;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    /* Retroalimentación */
+    .feedback-box {
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.4;
+      display: none;
+      margin-bottom: 16px;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .feedback-box.show {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.correct {
+      background: #dcfce7;
+      border: 2px solid #16a34a;
+      color: #14532d;
+    }
+
+    .feedback-box.hint {
+      background: #ffedd5;
+      border: 2px solid #ea580c;
+      color: #7c2d12;
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    /* Pantalla de resultados */
+    .results-box {
+      text-align: center;
+      padding: 10px 6px;
+    }
+
+    .stars-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .results-box h2 {
+      font-family: 'Lilita One', cursive, sans-serif;
+      font-size: clamp(1.7rem, 5vw, 2.3rem);
+      color: var(--tema-oscuro);
+      margin-bottom: 8px;
+    }
+
+    .results-score {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--tema-medio);
+      margin-bottom: 10px;
+    }
+
+    .results-msg {
+      color: var(--texto-suave);
+      font-size: 1.05rem;
+      margin-bottom: 22px;
+    }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Modal de guía dentro del juego */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--blanco);
+      border: 3px solid var(--tema-claro);
+      border-radius: 22px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-family: 'Lilita One', cursive, sans-serif;
+      color: var(--tema-oscuro);
+      font-size: 1.4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de navegación persistente -->
+  <div class="top-bar">
+    <!-- Visible en la pantalla de selección de niveles -->
+    <a id="btn-aula-magica" href="../lenguaje.html" class="btn-3d btn-tema" title="Volver a Aula Mágica">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Aula Mágica
+    </a>
+
+    <!-- Visible dentro de los ejercicios y resultados -->
+    <button id="btn-regreso-menu" class="btn-3d btn-tema" style="display:none;" onclick="goHome()" title="Regresar al menú de niveles">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Regreso Menú
+    </button>
+
+    <!-- Guía rápida visible solo durante el juego -->
+    <button id="btn-open-guide" class="btn-3d btn-blanco" style="display:none;" onclick="toggleGuideModal(true)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+      Ver Guía
+    </button>
+  </div>
+
+  <!-- Encabezado -->
+  <header class="hero-header">
+    <h1>El Puente de Ideas</h1>
+    <p>5° Grado: Conecta oraciones y textos con precisión</p>
+  </header>
+
+  <main class="app-card">
+
+    <!-- PANTALLA 1: INICIO Y SELECCIÓN DE NIVEL -->
+    <section id="screen-home" class="screen active">
+      <h2 class="section-title">1. Toca cada tarjeta para repasar los conectores</h2>
+      <div class="guide-grid">
+        <div class="guide-card cat-tiempo" onclick="this.classList.toggle('open')">
+          <h3>Tiempo y orden</h3>
+          <div class="words">en primer lugar, mientras tanto, posteriormente, por último</div>
+          <div class="tap-hint">Toca para ver ejemplo</div>
+          <div class="example"><strong>En primer lugar</strong> reunimos los datos; <strong>posteriormente</strong> elaboramos la gráfica.</div>
+        </div>
+
+        <div class="guide-card cat-causa" onclick="this.classList.toggle('open')">
+          <h3>Causa y efecto</h3>
+          <div class="words">debido a que, por lo tanto, en consecuencia</div>
+          <div class="tap-hint">Toca para ver ejemplo</div>
+          <div class="example">El río bajó su nivel <strong>debido a que</strong> no llovió en varios meses.</div>
+        </div>
+
+        <div class="guide-card cat-contraste" onclick="this.classList.toggle('open')">
+          <h3>Contraste</h3>
+          <div class="words">sin embargo, en cambio, no obstante</div>
+          <div class="tap-hint">Toca para ver ejemplo</div>
+          <div class="example">El experimento era complejo; <strong>sin embargo</strong>, logramos terminarlo.</div>
+        </div>
+
+        <div class="guide-card cat-adicion" onclick="this.classList.toggle('open')">
+          <h3>Adición</h3>
+          <div class="words">además, asimismo, incluso</div>
+          <div class="tap-hint">Toca para ver ejemplo</div>
+          <div class="example">Cuidamos el agua en casa; <strong>asimismo</strong>, evitamos desperdiciar energía.</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">2. Elige un nivel para jugar</h2>
+      <div class="levels-grid">
+        <button class="level-btn" onclick="startLevel(1)">
+          <span class="level-badge">Nivel 1</span>
+          <h3>Primeros Puentes</h3>
+          <p>10 oraciones al azar. Elige entre 2 conectores para dar sentido a la idea.</p>
+        </button>
+
+        <button class="level-btn" onclick="startLevel(2)">
+          <span class="level-badge">Nivel 2</span>
+          <h3>Constructor Experto</h3>
+          <p>10 oraciones al azar. Elige entre 4 conectores mezclados de distintas familias.</p>
+        </button>
+
+        <button class="level-btn" onclick="startLevel(3)">
+          <span class="level-badge">Nivel 3</span>
+          <h3>Textos en Cadena</h3>
+          <p>3 textos al azar. Completa relatos y párrafos informativos con 3 conectores.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: JUEGO -->
+    <section id="screen-game" class="screen">
+      <div class="game-hud">
+        <div class="hud-pill" id="hud-level">Nivel 1</div>
+        <div class="hud-pill" id="hud-progress">Oración 1 / 10</div>
+        <div class="hud-pill" id="hud-score">Puntos: 0</div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div id="story-title" class="story-title" style="display:none;"></div>
+
+      <div id="sentence-box" class="sentence-box"></div>
+
+      <div id="options-label" class="options-label">Toca el conector que mejor une la idea:</div>
+      <div id="options-grid" class="options-grid"></div>
+
+      <div id="feedback-box" class="feedback-box">
+        <span id="feedback-icon"></span>
+        <span id="feedback-text"></span>
+      </div>
+
+      <div class="action-row">
+        <button id="btn-next" class="btn-3d btn-accion" style="display:none;" onclick="nextItem()">
+          Siguiente
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: RESULTADOS -->
+    <section id="screen-results" class="screen">
+      <div class="results-box">
+        <div class="stars-row" id="stars-row"></div>
+        <h2 id="results-title">Excelente trabajo</h2>
+        <div class="results-score" id="results-score"></div>
+        <p class="results-msg" id="results-msg"></p>
+        <div class="results-actions">
+          <button class="btn-3d btn-blanco" onclick="goHome()">Regreso Menú</button>
+          <button class="btn-3d btn-tema" onclick="startLevel(currentLevel)">Jugar de nuevo</button>
+          <button id="btn-next-level" class="btn-3d btn-accion" onclick="startLevel(currentLevel + 1)">Siguiente Nivel</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal de guía rápida durante el juego -->
+  <div id="guide-modal" class="modal-backdrop" onclick="if(event.target === this) toggleGuideModal(false)">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Guía Rápida de Conectores (5°)</h3>
+        <button class="btn-3d btn-tema" style="padding: 6px 14px;" onclick="toggleGuideModal(false)">Cerrar</button>
+      </div>
+      <div class="guide-grid" style="margin-bottom: 0;">
+        <div class="guide-card cat-tiempo open">
+          <h3>Tiempo y orden</h3>
+          <div class="words">en primer lugar, mientras tanto, posteriormente, por último</div>
+          <div class="example">Ordenan etapas, secuencias o acciones simultáneas.</div>
+        </div>
+        <div class="guide-card cat-causa open">
+          <h3>Causa y efecto</h3>
+          <div class="words">debido a que, por lo tanto, en consecuencia</div>
+          <div class="example">Explican el origen de un hecho o su resultado lógico.</div>
+        </div>
+        <div class="guide-card cat-contraste open">
+          <h3>Contraste</h3>
+          <div class="words">sin embargo, en cambio, no obstante</div>
+          <div class="example">Muestran oposición, diferencia o un obstáculo superado.</div>
+        </div>
+        <div class="guide-card cat-adicion open">
+          <h3>Adición</h3>
+          <div class="words">además, asimismo, incluso</div>
+          <div class="example">Suman ideas, argumentos o datos adicionales.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       CONFIGURACIÓN DE PARTIDA
+       ============================================================ */
+    const QUESTIONS_PER_ROUND = 10; // Oraciones por ronda en Nivel 1 y Nivel 2
+    const STORIES_PER_ROUND = 3;    // Textos por ronda en Nivel 3 (9 conectores)
+
+    /* ============================================================
+       BANCO DE 50 ORACIONES PARA 5° GRADO
+       ============================================================ */
+    const SENTENCES_BANK = [
+      // --- CAUSA Y EFECTO (13) ---
+      {
+        p1: "Se suspendió la observación astronómica",
+        p2: "el cielo permaneció cubierto de nubes densas.",
+        ans: "debido a que",
+        cat: "causa",
+        d1: "sin embargo",
+        d2: ["sin embargo", "posteriormente", "además"],
+        hint: "Las nubes explican el motivo de suspender la observación. Busca causa.",
+        exp: "Correcto: 'debido a que' introduce la causa de la suspensión."
+      },
+      {
+        p1: "Los árboles producen oxígeno y regulan el clima;",
+        p2: "debemos proteger los bosques de nuestra región.",
+        ans: "por lo tanto",
+        cat: "causa",
+        d1: "en cambio",
+        d2: ["en cambio", "mientras tanto", "incluso"],
+        hint: "Proteger los bosques es una conclusión lógica de sus beneficios.",
+        exp: "Muy bien: 'por lo tanto' enlaza el argumento con su consecuencia lógica."
+      },
+      {
+        p1: "El río recibió desechos sin filtrar durante años;",
+        p2: "varias especies de peces desaparecieron de la zona.",
+        ans: "en consecuencia",
+        cat: "causa",
+        d1: "no obstante",
+        d2: ["no obstante", "asimismo", "en primer lugar"],
+        hint: "La desaparición de los peces es el efecto directo de la contaminación.",
+        exp: "Excelente: 'en consecuencia' señala el resultado de lo ocurrido."
+      },
+      {
+        p1: "El equipo de quinto grado obtuvo el primer lugar",
+        p2: "investigó en fuentes confiables y ensayó su exposición.",
+        ans: "debido a que",
+        cat: "causa",
+        d1: "en cambio",
+        d2: ["en cambio", "por último", "además"],
+        hint: "La segunda parte explica la razón del buen resultado.",
+        exp: "Exacto: 'debido a que' aclara el motivo del primer lugar."
+      },
+      {
+        p1: "El agua potable es un recurso limitado en el planeta;",
+        p2: "es indispensable reparar cualquier fuga en casa.",
+        ans: "por lo tanto",
+        cat: "causa",
+        d1: "sin embargo",
+        d2: ["sin embargo", "mientras tanto", "asimismo"],
+        hint: "Reparar fugas es la acción lógica que se desprende de la primera idea.",
+        exp: "Bien hecho: 'por lo tanto' conecta el problema con la medida necesaria."
+      },
+      {
+        p1: "Las temperaturas descendieron bruscamente durante la madrugada;",
+        p2: "los agricultores cubrieron los cultivos para evitar heladas.",
+        ans: "en consecuencia",
+        cat: "causa",
+        d1: "no obstante",
+        d2: ["no obstante", "incluso", "posteriormente"],
+        hint: "Cubrir los cultivos fue el resultado directo del descenso de temperatura.",
+        exp: "Correcto: 'en consecuencia' expresa el efecto inmediato del frío."
+      },
+      {
+        p1: "Algunas aves migran hacia el sur en otoño",
+        p2: "buscan climas más cálidos y alimento suficiente.",
+        ans: "debido a que",
+        cat: "causa",
+        d1: "en cambio",
+        d2: ["en cambio", "por último", "asimismo"],
+        hint: "Buscar alimento y calor es la causa de la migración.",
+        exp: "Genial: 'debido a que' explica la causa de este fenómeno natural."
+      },
+      {
+        p1: "Todos respetaron los turnos de palabra en la asamblea;",
+        p2: "logramos tomar acuerdos claros en pocos minutos.",
+        ans: "por lo tanto",
+        cat: "causa",
+        d1: "sin embargo",
+        d2: ["sin embargo", "en primer lugar", "además"],
+        hint: "Tomar acuerdos claros es el resultado de respetar los turnos.",
+        exp: "Muy bien: 'por lo tanto' muestra el efecto positivo del orden."
+      },
+      {
+        p1: "El volcán registró actividad constante durante la semana;",
+        p2: "las autoridades establecieron una zona de seguridad.",
+        ans: "en consecuencia",
+        cat: "causa",
+        d1: "en cambio",
+        d2: ["en cambio", "mientras tanto", "incluso"],
+        hint: "Crear la zona de seguridad fue una medida tomada por la actividad volcánica.",
+        exp: "Exacto: 'en consecuencia' enlaza el riesgo con la decisión preventiva."
+      },
+      {
+        p1: "Los cactus sobreviven en el desierto",
+        p2: "almacenan agua en sus tallos gruesos.",
+        ans: "debido a que",
+        cat: "causa",
+        d1: "no obstante",
+        d2: ["no obstante", "posteriormente", "además"],
+        hint: "Almacenar agua es la razón que les permite sobrevivir.",
+        exp: "Correcto: 'debido a que' explica cómo logran adaptarse al desierto."
+      },
+      {
+        p1: "No revisamos la ortografía antes de imprimir el cartel;",
+        p2: "tuvimos que corregir dos títulos a mano.",
+        ans: "en consecuencia",
+        cat: "causa",
+        d1: "sin embargo",
+        d2: ["sin embargo", "asimismo", "en primer lugar"],
+        hint: "Corregir a mano fue el efecto de no revisar antes.",
+        exp: "Bien hecho: 'en consecuencia' muestra el resultado del descuido."
+      },
+      {
+        p1: "La luz viaja mucho más rápido que el sonido;",
+        p2: "vemos el relámpago antes de escuchar el trueno.",
+        ans: "por lo tanto",
+        cat: "causa",
+        d1: "en cambio",
+        d2: ["en cambio", "mientras tanto", "incluso"],
+        hint: "Ver primero el relámpago es la consecuencia lógica de la velocidad de la luz.",
+        exp: "Excelente: 'por lo tanto' conecta la explicación científica con lo que observamos."
+      },
+      {
+        p1: "La lectura diaria mejora la redacción",
+        p2: "amplía el vocabulario y muestra cómo se construyen los párrafos.",
+        ans: "debido a que",
+        cat: "causa",
+        d1: "no obstante",
+        d2: ["no obstante", "por último", "además"],
+        hint: "La segunda parte explica por qué la lectura ayuda a redactar mejor.",
+        exp: "Muy bien: 'debido a que' presenta la razón principal."
+      },
+
+      // --- CONTRASTE (13) ---
+      {
+        p1: "El mapa antiguo estaba un poco borroso;",
+        p2: "logramos ubicar todas las rutas comerciales.",
+        ans: "sin embargo",
+        cat: "contraste",
+        d1: "por lo tanto",
+        d2: ["por lo tanto", "posteriormente", "además"],
+        hint: "A pesar de estar borroso, pudieron leerlo. Busca contraste.",
+        exp: "Correcto: 'sin embargo' señala que superaron esa dificultad."
+      },
+      {
+        p1: "Los planetas interiores son rocosos;",
+        p2: "los planetas exteriores están compuestos principalmente por gases.",
+        ans: "en cambio",
+        cat: "contraste",
+        d1: "debido a que",
+        d2: ["debido a que", "en primer lugar", "asimismo"],
+        hint: "Se comparan dos grupos opuestos para marcar su diferencia.",
+        exp: "Excelente: 'en cambio' sirve para comparar y contrastar dos elementos."
+      },
+      {
+        p1: "El reto de matemáticas requería varios cálculos largos;",
+        p2: "todo el equipo mantuvo la calma y halló la solución.",
+        ans: "no obstante",
+        cat: "contraste",
+        d1: "en consecuencia",
+        d2: ["en consecuencia", "mientras tanto", "incluso"],
+        hint: "La dificultad no impidió que resolvieran el problema.",
+        exp: "Muy bien: 'no obstante' introduce una idea que vence el obstáculo."
+      },
+      {
+        p1: "El clima en la costa suele ser cálido todo el año;",
+        p2: "en las zonas montañosas las noches son muy frías.",
+        ans: "en cambio",
+        cat: "contraste",
+        d1: "por lo tanto",
+        d2: ["por lo tanto", "por último", "además"],
+        hint: "Se contrastan dos climas diferentes según el lugar.",
+        exp: "Exacto: 'en cambio' resalta la diferencia entre costa y montaña."
+      },
+      {
+        p1: "La caminata por la reserva ecológica fue agotadora;",
+        p2: "disfrutamos cada paisaje y tomamos apuntes valiosos.",
+        ans: "sin embargo",
+        cat: "contraste",
+        d1: "debido a que",
+        d2: ["debido a que", "posteriormente", "asimismo"],
+        hint: "El cansancio no impidió disfrutar el recorrido.",
+        exp: "Bien hecho: 'sin embargo' une el esfuerzo con el resultado positivo."
+      },
+      {
+        p1: "La bicicleta parecía tener una falla en los frenos;",
+        p2: "solo necesitaba un ajuste sencillo en el cable.",
+        ans: "no obstante",
+        cat: "contraste",
+        d1: "en consecuencia",
+        d2: ["en consecuencia", "mientras tanto", "además"],
+        hint: "Parecía un problema grave, pero resultó ser sencillo.",
+        exp: "Correcto: 'no obstante' marca el contraste entre lo que parecía y la realidad."
+      },
+      {
+        p1: "Algunos animales cazan durante el día;",
+        p2: "los búhos y los murciélagos son activos por la noche.",
+        ans: "en cambio",
+        cat: "contraste",
+        d1: "por lo tanto",
+        d2: ["por lo tanto", "en primer lugar", "incluso"],
+        hint: "Compara los hábitos diurnos con los nocturnos.",
+        exp: "Genial: 'en cambio' contrapone ambos comportamientos."
+      },
+      {
+        p1: "El experimento no funcionó en el primer intento;",
+        p2: "nos sirvió para descubrir qué ingrediente faltaba.",
+        ans: "sin embargo",
+        cat: "contraste",
+        d1: "en consecuencia",
+        d2: ["en consecuencia", "por último", "asimismo"],
+        hint: "Fallar parecía malo, pero dejó un aprendizaje útil.",
+        exp: "Muy bien: 'sin embargo' contrasta el error inicial con el hallazgo."
+      },
+      {
+        p1: "Había poco tiempo para preparar la obra escolar;",
+        p2: "cada alumno memorizó su guion a la perfección.",
+        ans: "no obstante",
+        cat: "contraste",
+        d1: "debido a que",
+        d2: ["debido a que", "posteriormente", "además"],
+        hint: "El poco tiempo era un obstáculo, y aun así lo lograron.",
+        exp: "Excelente: 'no obstante' resalta el logro a pesar de la falta de tiempo."
+      },
+      {
+        p1: "El agua líquida toma la forma del recipiente que la contiene;",
+        p2: "el hielo conserva una forma sólida y definida.",
+        ans: "en cambio",
+        cat: "contraste",
+        d1: "en consecuencia",
+        d2: ["en consecuencia", "mientras tanto", "asimismo"],
+        hint: "Compara dos estados distintos del agua.",
+        exp: "Correcto: 'en cambio' marca claramente la diferencia entre líquido y sólido."
+      },
+      {
+        p1: "El libro tenía más de doscientas páginas;",
+        p2: "su historia era tan atrapante que lo leí en una semana.",
+        ans: "sin embargo",
+        cat: "contraste",
+        d1: "por lo tanto",
+        d2: ["por lo tanto", "en primer lugar", "incluso"],
+        hint: "Ser largo podría tardar mucho, pero lo leyó muy rápido.",
+        exp: "Exacto: 'sin embargo' muestra el contraste entre extensión y rapidez."
+      },
+      {
+        p1: "La lluvia retrasó el inicio del torneo de voleibol;",
+        p2: "el público esperó con entusiasmo hasta que secó la cancha.",
+        ans: "no obstante",
+        cat: "contraste",
+        d1: "debido a que",
+        d2: ["debido a que", "por último", "además"],
+        hint: "El retraso no quitó el entusiasmo del público.",
+        exp: "Muy bien: 'no obstante' contrapone el retraso con la paciencia de la gente."
+      },
+      {
+        p1: "En el verano los días son más largos y soleados;",
+        p2: "en el invierno oscurece mucho más temprano.",
+        ans: "en cambio",
+        cat: "contraste",
+        d1: "por lo tanto",
+        d2: ["por lo tanto", "posteriormente", "asimismo"],
+        hint: "Compara una característica del verano frente al invierno.",
+        exp: "Bien hecho: 'en cambio' permite contrastar ambas estaciones."
+      },
+
+      // --- TIEMPO Y ORDEN (12) ---
+      {
+        p1: "Para redactar un artículo informativo,",
+        p2: "debemos elegir el tema y plantear preguntas guía.",
+        ans: "en primer lugar",
+        cat: "tiempo",
+        d1: "sin embargo",
+        d2: ["sin embargo", "por lo tanto", "además"],
+        hint: "Señala el paso número uno del proceso. Busca un conector de orden.",
+        exp: "Correcto: 'en primer lugar' marca el inicio de una secuencia."
+      },
+      {
+        p1: "Un grupo recortaba las imágenes del periódico mural;",
+        p2: "el otro equipo escribía los encabezados con plumón.",
+        ans: "mientras tanto",
+        cat: "tiempo",
+        d1: "en consecuencia",
+        d2: ["en consecuencia", "no obstante", "incluso"],
+        hint: "Ambos equipos trabajaban al mismo tiempo.",
+        exp: "Excelente: 'mientras tanto' indica que dos acciones ocurren simultáneamente."
+      },
+      {
+        p1: "Primero recolectamos las muestras de suelo del jardín;",
+        p2: "las observamos con la lupa en el laboratorio.",
+        ans: "posteriormente",
+        cat: "tiempo",
+        d1: "en cambio",
+        d2: ["en cambio", "debido a que", "asimismo"],
+        hint: "Observar con la lupa ocurre en una etapa siguiente.",
+        exp: "Muy bien: 'posteriormente' indica lo que sucede después en orden temporal."
+      },
+      {
+        p1: "Presentamos las gráficas, respondimos las dudas y,",
+        p2: "compartimos nuestras conclusiones con el grupo.",
+        ans: "por último",
+        cat: "tiempo",
+        d1: "debido a que",
+        d2: ["debido a que", "sin embargo", "mientras tanto"],
+        hint: "Las conclusiones cierran toda la exposición.",
+        exp: "Exacto: 'por último' señala el paso final de una secuencia."
+      },
+      {
+        p1: "Antes de iniciar el debate escolar,",
+        p2: "acordamos las reglas de respeto y el tiempo por turno.",
+        ans: "en primer lugar",
+        cat: "tiempo",
+        d1: "no obstante",
+        d2: ["no obstante", "en consecuencia", "además"],
+        hint: "Acordar las reglas es el paso inicial del debate.",
+        exp: "Correcto: 'en primer lugar' establece el comienzo de la actividad."
+      },
+      {
+        p1: "El agua se calentaba lentamente en el recipiente;",
+        p2: "nosotros registrábamos la temperatura cada minuto.",
+        ans: "mientras tanto",
+        cat: "tiempo",
+        d1: "por lo tanto",
+        d2: ["por lo tanto", "en cambio", "por último"],
+        hint: "Calentar el agua y medir la temperatura pasan a la vez.",
+        exp: "Genial: 'mientras tanto' conecta dos hechos simultáneos."
+      },
+      {
+        p1: "Leímos la biografía de la científica y",
+        p2: "elaboramos una línea del tiempo con sus descubrimientos.",
+        ans: "posteriormente",
+        cat: "tiempo",
+        d1: "sin embargo",
+        d2: ["sin embargo", "debido a que", "incluso"],
+        hint: "La línea del tiempo se hizo después de leer la biografía.",
+        exp: "Muy bien: 'posteriormente' ordena la segunda etapa del trabajo."
+      },
+      {
+        p1: "Mezclamos la tierra fértil, plantamos los arbustos y,",
+        p2: "colocamos un cerco para proteger las raíces nuevas.",
+        ans: "por último",
+        cat: "tiempo",
+        d1: "en cambio",
+        d2: ["en cambio", "debido a que", "asimismo"],
+        hint: "Poner el cerco es el cierre de la jornada de reforestación.",
+        exp: "Bien hecho: 'por último' marca la acción final."
+      },
+      {
+        p1: "Para resolver un problema matemático complejo,",
+        p2: "conviene identificar qué datos conocemos y qué se pregunta.",
+        ans: "en primer lugar",
+        cat: "tiempo",
+        d1: "en consecuencia",
+        d2: ["en consecuencia", "sin embargo", "incluso"],
+        hint: "Identificar los datos es siempre el paso inicial.",
+        exp: "Excelente: 'en primer lugar' indica por dónde empezar."
+      },
+      {
+        p1: "La orquesta afinaba sus instrumentos detrás del escenario;",
+        p2: "las familias tomaban asiento en el auditorio.",
+        ans: "mientras tanto",
+        cat: "tiempo",
+        d1: "por lo tanto",
+        d2: ["por lo tanto", "no obstante", "además"],
+        hint: "Ambas situaciones ocurren al mismo tiempo antes del concierto.",
+        exp: "Correcto: 'mientras tanto' muestra simultaneidad."
+      },
+      {
+        p1: "Realizamos una encuesta sobre hábitos de lectura;",
+        p2: "organizamos las respuestas en una tabla de frecuencias.",
+        ans: "posteriormente",
+        cat: "tiempo",
+        d1: "en cambio",
+        d2: ["en cambio", "debido a que", "asimismo"],
+        hint: "Organizar las respuestas se hace después de aplicar la encuesta.",
+        exp: "Muy bien: 'posteriormente' indica la fase siguiente."
+      },
+      {
+        p1: "Revisamos la ortografía, ajustamos los márgenes y,",
+        p2: "entregamos el reporte final a la maestra.",
+        ans: "por último",
+        cat: "tiempo",
+        d1: "sin embargo",
+        d2: ["sin embargo", "por lo tanto", "mientras tanto"],
+        hint: "Entregar el reporte es el último paso del proceso.",
+        exp: "Exacto: 'por último' indica la conclusión de los pasos."
+      },
+
+      // --- ADICIÓN (12) ---
+      {
+        p1: "La campaña escolar promueve separar la basura;",
+        p2: "fomenta el uso de botellas reutilizables.",
+        ans: "asimismo",
+        cat: "adicion",
+        d1: "sin embargo",
+        d2: ["sin embargo", "debido a que", "por último"],
+        hint: "Se suma un segundo objetivo a la campaña. Busca adición.",
+        exp: "Excelente: 'asimismo' añade otra acción con el mismo valor."
+      },
+      {
+        p1: "El deporte fortalece el corazón y los músculos;",
+        p2: "ayuda a liberar el estrés después de estudiar.",
+        ans: "además",
+        cat: "adicion",
+        d1: "en cambio",
+        d2: ["en cambio", "por lo tanto", "mientras tanto"],
+        hint: "Agrega un beneficio extra de hacer deporte.",
+        exp: "Correcto: 'además' suma un nuevo beneficio a la oración."
+      },
+      {
+        p1: "La exposición incluyó maquetas, videos educativos e",
+        p2: "una entrevista grabada con un biólogo marino.",
+        ans: "incluso",
+        cat: "adicion",
+        d1: "sin embargo",
+        d2: ["sin embargo", "debido a que", "posteriormente"],
+        hint: "Añade un elemento destacado o inesperado a la lista.",
+        exp: "Muy bien: 'incluso' resalta un aporte extra en la exposición."
+      },
+      {
+        p1: "En clase de geografía estudiamos los ríos de México;",
+        p2: "ubicamos las principales cadenas montañosas en el mapa.",
+        ans: "asimismo",
+        cat: "adicion",
+        d1: "no obstante",
+        d2: ["no obstante", "en consecuencia", "en primer lugar"],
+        hint: "Suma un segundo tema trabajado en la misma clase.",
+        exp: "Genial: 'asimismo' agrega otra actividad relacionada."
+      },
+      {
+        p1: "Las abejas producen miel para su colmena;",
+        p2: "polinizan millones de flores esenciales para los cultivos.",
+        ans: "además",
+        cat: "adicion",
+        d1: "en cambio",
+        d2: ["en cambio", "debido a que", "por último"],
+        hint: "Agrega otra función vital de las abejas.",
+        exp: "Exacto: 'además' suma un dato fundamental sobre las abejas."
+      },
+      {
+        p1: "Todos los alumnos colaboraron con el festival de lectura,",
+        p2: "algunos padres de familia participaron contando leyendas.",
+        ans: "incluso",
+        cat: "adicion",
+        d1: "por lo tanto",
+        d2: ["por lo tanto", "sin embargo", "mientras tanto"],
+        hint: "Agrega un grupo más cuya participación sorprendió gratamente.",
+        exp: "Correcto: 'incluso' suma la participación extra de las familias."
+      },
+      {
+        p1: "El reglamento de la biblioteca pide devolver los libros a tiempo;",
+        p2: "solicita mantener limpias y sin dobleces sus páginas.",
+        ans: "asimismo",
+        cat: "adicion",
+        d1: "en cambio",
+        d2: ["en cambio", "en consecuencia", "posteriormente"],
+        hint: "Añade una segunda norma del mismo reglamento.",
+        exp: "Muy bien: 'asimismo' une dos indicaciones del reglamento."
+      },
+      {
+        p1: "El telescopio permite observar los cráteres de la Luna;",
+        p2: "muestra los anillos de Saturno en noches despejadas.",
+        ans: "además",
+        cat: "adicion",
+        d1: "no obstante",
+        d2: ["no obstante", "debido a que", "en primer lugar"],
+        hint: "Suma otra cosa que se puede observar con el telescopio.",
+        exp: "Bien hecho: 'además' añade una nueva capacidad del telescopio."
+      },
+      {
+        p1: "La lluvia benefició a los parques, a los campos de cultivo e",
+        p2: "ayudó a llenar las presas de la región.",
+        ans: "incluso",
+        cat: "adicion",
+        d1: "sin embargo",
+        d2: ["sin embargo", "en cambio", "por último"],
+        hint: "Agrega un beneficio mayor al final de la enumeración.",
+        exp: "Excelente: 'incluso' destaca un resultado adicional muy positivo."
+      },
+      {
+        p1: "Consumir frutas aporta vitaminas importantes;",
+        p2: "brinda fibra natural que favorece la digestión.",
+        ans: "asimismo",
+        cat: "adicion",
+        d1: "en cambio",
+        d2: ["en cambio", "por lo tanto", "mientras tanto"],
+        hint: "Agrega un segundo aporte nutricional de las frutas.",
+        exp: "Correcto: 'asimismo' suma otra propiedad saludable."
+      },
+      {
+        p1: "El museo regional exhibe vasijas prehispánicas;",
+        p2: "ofrece talleres de pintura los fines de semana.",
+        ans: "además",
+        cat: "adicion",
+        d1: "no obstante",
+        d2: ["no obstante", "en consecuencia", "posteriormente"],
+        hint: "Suma otro servicio que ofrece el museo.",
+        exp: "Muy bien: 'además' agrega información adicional sobre el lugar."
+      },
+      {
+        p1: "El proyecto de robótica incluyó sensores de luz, motores pequeños e",
+        p2: "una bocina que emitía alertas al detectar obstáculos.",
+        ans: "incluso",
+        cat: "adicion",
+        d1: "sin embargo",
+        d2: ["sin embargo", "debido a que", "en primer lugar"],
+        hint: "Suma un componente extra que llama la atención.",
+        exp: "Perfecto: 'incluso' añade ese detalle especial al proyecto."
+      }
+    ];
+
+    /* ============================================================
+       BANCO DE 25 TEXTOS EN CADENA PARA 5° GRADO (NIVEL 3)
+       Mezcla de relatos y párrafos informativos (3 conectores c/u)
+       ============================================================ */
+    const STORIES_BANK = [
+      {
+        title: "El ciclo del agua",
+        segs: [
+          "El sol calienta el agua de los mares y ríos; ",
+          " esta se evapora y sube a la atmósfera. Al enfriarse forma nubes densas y, ",
+          " cae nuevamente a la tierra en forma de lluvia. Este proceso se repite sin parar; ",
+          " permite que exista vida en todo el planeta."
+        ],
+        blanks: [
+          { ans: "en consecuencia", cat: "causa", hint: "Espacio 1: Evaporarse es el efecto directo del calor del sol.", exp: "Paso 1 listo: 'en consecuencia' enlaza el calor con la evaporación." },
+          { ans: "posteriormente", cat: "tiempo", hint: "Espacio 2: Caer como lluvia ocurre en la etapa siguiente.", exp: "Paso 2 listo: 'posteriormente' ordena el ciclo." },
+          { ans: "por lo tanto", cat: "causa", hint: "Espacio 3: Permitir la vida es la conclusión lógica de este ciclo.", exp: "Texto completo: 'por lo tanto' cierra la idea científica." }
+        ],
+        extra: "en cambio"
+      },
+      {
+        title: "La campaña de reciclaje",
+        segs: [
+          "Nuestro grupo organizó una campaña de reciclaje ",
+          " notamos que se tiraban muchas botellas de plástico en el patio. Colocamos contenedores por colores; ",
+          " diseñamos carteles explicativos para los demás salones. Al inicio pocos alumnos separaban sus residuos; ",
+          " al terminar el mes toda la escuela participaba con entusiasmo."
+        ],
+        blanks: [
+          { ans: "debido a que", cat: "causa", hint: "Espacio 1: Explica el motivo por el que iniciaron la campaña.", exp: "Paso 1 listo: 'debido a que' presenta la causa." },
+          { ans: "además", cat: "adicion", hint: "Espacio 2: Suma los carteles a la colocación de contenedores.", exp: "Paso 2 listo: 'además' agrega la segunda acción." },
+          { ans: "sin embargo", cat: "contraste", hint: "Espacio 3: Marca el cambio positivo respecto al inicio.", exp: "Texto completo: 'sin embargo' resalta el contraste." }
+        ],
+        extra: "mientras tanto"
+      },
+      {
+        title: "El sistema solar",
+        segs: [
+          "Mercurio y Venus son planetas muy cercanos al Sol y tienen superficies rocosas; ",
+          " Júpiter y Saturno son gigantes formados por gases. La Tierra se ubica a una distancia ideal; ",
+          " cuenta con agua líquida y una atmósfera protectora. Todas estas condiciones se combinan; ",
+          " nuestro planeta puede albergar millones de seres vivos."
+        ],
+        blanks: [
+          { ans: "en cambio", cat: "contraste", hint: "Espacio 1: Compara planetas rocosos frente a planetas gaseosos.", exp: "Paso 1 listo: 'en cambio' marca la diferencia." },
+          { ans: "asimismo", cat: "adicion", hint: "Espacio 2: Suma otra característica especial de la Tierra.", exp: "Paso 2 listo: 'asimismo' agrega ese dato." },
+          { ans: "por lo tanto", cat: "causa", hint: "Espacio 3: Albergar vida es el resultado lógico de esas condiciones.", exp: "Texto completo: 'por lo tanto' presenta la conclusión." }
+        ],
+        extra: "por último"
+      },
+      {
+        title: "Un experimento en el laboratorio",
+        segs: [
+          "Para comprobar cómo se disuelve la sal en agua, ",
+          " medimos cien mililitros de agua tibia en un vaso transparente. Agregamos dos cucharadas de sal y, ",
+          " anotamos los cambios observados en la libreta. Parecía que la sal había desaparecido; ",
+          " al probar una gota comprobamos que seguía ahí."
+        ],
+        blanks: [
+          { ans: "en primer lugar", cat: "tiempo", hint: "Espacio 1: Medir el agua es el paso inicial del experimento.", exp: "Paso 1 listo: 'en primer lugar' inicia la secuencia." },
+          { ans: "mientras tanto", cat: "tiempo", hint: "Espacio 2: Agregar sal y anotar cambios suceden al mismo tiempo.", exp: "Paso 2 listo: 'mientras tanto' indica simultaneidad." },
+          { ans: "sin embargo", cat: "contraste", hint: "Espacio 3: Aunque no se veía, la sal seguía presente.", exp: "Texto completo: 'sin embargo' expresa el contraste." }
+        ],
+        extra: "debido a que"
+      },
+      {
+        title: "La importancia de las abejas",
+        segs: [
+          "Las abejas son insectos pequeños, pero cumplen una labor gigantesca ",
+          " polinizan gran parte de las plantas que nos dan alimento. Producen miel y cera; ",
+          " ayudan a mantener el equilibrio de bosques y praderas. Su población ha disminuido en varios países; ",
+          " debemos sembrar flores nativas y evitar pesticidas dañinos."
+        ],
+        blanks: [
+          { ans: "debido a que", cat: "causa", hint: "Espacio 1: Explica por qué su labor es tan importante.", exp: "Paso 1 listo: 'debido a que' aclara la razón." },
+          { ans: "además", cat: "adicion", hint: "Espacio 2: Suma el equilibrio ecológico a la producción de miel.", exp: "Paso 2 listo: 'además' agrega un beneficio más." },
+          { ans: "por lo tanto", cat: "causa", hint: "Espacio 3: Cuidarlas es la medida lógica ante su disminución.", exp: "Texto completo: 'por lo tanto' conecta el problema con la acción." }
+        ],
+        extra: "en cambio"
+      },
+      {
+        title: "Preparando la exposición de historia",
+        segs: [
+          "Para nuestra exposición sobre las culturas mesoamericanas, ",
+          " investigamos en la biblioteca escolar sobre los mayas y mexicas. Elaboramos mapas y líneas del tiempo; ",
+          " construimos una maqueta de una pirámide escalonada. Al principio nos costó coordinar los horarios; ",
+          " entregamos un trabajo muy completo y ordenado."
+        ],
+        blanks: [
+          { ans: "en primer lugar", cat: "tiempo", hint: "Espacio 1: Investigar fue el primer paso del proyecto.", exp: "Paso 1 listo: 'en primer lugar' marca el inicio." },
+          { ans: "incluso", cat: "adicion", hint: "Espacio 2: Suma la maqueta como un elemento extra destacado.", exp: "Paso 2 listo: 'incluso' resalta ese esfuerzo adicional." },
+          { ans: "no obstante", cat: "contraste", hint: "Espacio 3: Pese a los horarios difíciles, lograron un gran trabajo.", exp: "Texto completo: 'no obstante' marca la superación." }
+        ],
+        extra: "en consecuencia"
+      },
+      {
+        title: "Cuidemos la energía eléctrica",
+        segs: [
+          "Dejar encendidos los aparatos que no se usan desperdicia electricidad; ",
+          " aumenta el gasto familiar cada bimestre. Apagar las luces al salir de una habitación es muy sencillo; ",
+          " aprovechar la luz natural durante el día ahorra energía. Muchas personas olvidan estos hábitos; ",
+          " con pequeños recordatorios todos podemos mejorar."
+        ],
+        blanks: [
+          { ans: "en consecuencia", cat: "causa", hint: "Espacio 1: Aumentar el gasto es el efecto de desperdiciar luz.", exp: "Paso 1 listo: 'en consecuencia' muestra el resultado." },
+          { ans: "asimismo", cat: "adicion", hint: "Espacio 2: Suma otro hábito de ahorro al de apagar luces.", exp: "Paso 2 listo: 'asimismo' agrega la segunda medida." },
+          { ans: "sin embargo", cat: "contraste", hint: "Espacio 3: Aunque suele olvidarse, sí es posible cambiarlo.", exp: "Texto completo: 'sin embargo' contrapone el problema y la solución." }
+        ],
+        extra: "posteriormente"
+      },
+      {
+        title: "El viaje de la mariposa monarca",
+        segs: [
+          "Cada otoño, millones de mariposas monarca recorren miles de kilómetros ",
+          " el invierno en el norte resulta demasiado frío para ellas. Sus alas parecen sumamente frágiles; ",
+          " resisten vientos fuertes y lluvias durante el trayecto. Al llegar a los bosques de oyamel descansan y, ",
+          " emprenden el camino de regreso al llegar la primavera."
+        ],
+        blanks: [
+          { ans: "debido a que", cat: "causa", hint: "Espacio 1: El frío del norte es el motivo de su migración.", exp: "Paso 1 listo: 'debido a que' explica la causa." },
+          { ans: "no obstante", cat: "contraste", hint: "Espacio 2: Aunque parecen frágiles, son muy resistentes.", exp: "Paso 2 listo: 'no obstante' resalta el contraste." },
+          { ans: "posteriormente", cat: "tiempo", hint: "Espacio 3: Regresar en primavera ocurre meses después.", exp: "Texto completo: 'posteriormente' ordena el ciclo." }
+        ],
+        extra: "además"
+      },
+      {
+        title: "La asamblea del salón",
+        segs: [
+          "El grupo realizó una asamblea para mejorar la convivencia en el recreo. ",
+          " escuchamos las propuestas de todos los compañeros con respeto. La secretaria anotaba cada idea en el pizarrón; ",
+          " el moderador cuidaba que nadie interrumpiera. Votamos por las tres mejores reglas y, ",
+          " firmamos un compromiso grupal."
+        ],
+        blanks: [
+          { ans: "en primer lugar", cat: "tiempo", hint: "Espacio 1: Escuchar propuestas fue el paso inicial.", exp: "Paso 1 listo: 'en primer lugar' marca el comienzo." },
+          { ans: "mientras tanto", cat: "tiempo", hint: "Espacio 2: Anotar y moderar sucedían al mismo tiempo.", exp: "Paso 2 listo: 'mientras tanto' indica simultaneidad." },
+          { ans: "por último", cat: "tiempo", hint: "Espacio 3: Firmar el compromiso cerró la asamblea.", exp: "Texto completo: 'por último' señala el cierre." }
+        ],
+        extra: "sin embargo"
+      },
+      {
+        title: "Bosques y desiertos",
+        segs: [
+          "Los bosques templados reciben lluvias abundantes durante el año; ",
+          " los desiertos presentan climas secos y temperaturas extremas. En el desierto hay poca vegetación; ",
+          " habitan reptiles, aves y mamíferos perfectamente adaptados. Cada ecosistema cumple una función única; ",
+          " todos merecen respeto y conservación."
+        ],
+        blanks: [
+          { ans: "en cambio", cat: "contraste", hint: "Espacio 1: Compara el clima del bosque frente al desierto.", exp: "Paso 1 listo: 'en cambio' marca la diferencia." },
+          { ans: "sin embargo", cat: "contraste", hint: "Espacio 2: Pese a la poca vegetación, hay fauna adaptada.", exp: "Paso 2 listo: 'sin embargo' expresa el contraste." },
+          { ans: "por lo tanto", cat: "causa", hint: "Espacio 3: Conservarlos es la conclusión lógica de su valor.", exp: "Texto completo: 'por lo tanto' concluye el argumento." }
+        ],
+        extra: "además"
+      },
+      {
+        title: "El periódico escolar",
+        segs: [
+          "Este trimestre lanzamos el periódico digital de la escuela. Redactamos noticias deportivas y reseñas de libros; ",
+          " incluimos entrevistas a maestros y alumnos. Algunos equipos tuvieron problemas técnicos con las fotos; ",
+          " lograron resolverlos antes de la publicación. El proyecto gustó mucho a las familias; ",
+          " prepararemos una segunda edición el próximo mes."
+        ],
+        blanks: [
+          { ans: "además", cat: "adicion", hint: "Espacio 1: Suma las entrevistas a las noticias y reseñas.", exp: "Paso 1 listo: 'además' agrega otra sección." },
+          { ans: "no obstante", cat: "contraste", hint: "Espacio 2: Superaron los problemas técnicos a tiempo.", exp: "Paso 2 listo: 'no obstante' marca el obstáculo vencido." },
+          { ans: "en consecuencia", cat: "causa", hint: "Espacio 3: Hacer otra edición es resultado del éxito.", exp: "Texto completo: 'en consecuencia' muestra el efecto." }
+        ],
+        extra: "en primer lugar"
+      },
+      {
+        title: "Alimentación equilibrada",
+        segs: [
+          "El plato del bien comer recomienda incluir verduras y frutas en cada comida; ",
+          " sugiere combinar cereales integrales con leguminosas. Los refrescos azucarados dan energía momentánea; ",
+          " el agua simple hidrata el cuerpo sin dañar la salud. Cuidar lo que comemos mejora nuestro rendimiento; ",
+          " nos ayuda a concentrarnos mejor en clases."
+        ],
+        blanks: [
+          { ans: "asimismo", cat: "adicion", hint: "Espacio 1: Suma una segunda recomendación nutricional.", exp: "Paso 1 listo: 'asimismo' añade otro consejo." },
+          { ans: "en cambio", cat: "contraste", hint: "Espacio 2: Compara los refrescos frente al agua simple.", exp: "Paso 2 listo: 'en cambio' marca el contraste." },
+          { ans: "además", cat: "adicion", hint: "Espacio 3: Agrega la concentración como beneficio extra.", exp: "Texto completo: 'además' suma un beneficio más." }
+        ],
+        extra: "debido a que"
+      },
+      {
+        title: "La noche de los meteoros",
+        segs: [
+          "El sábado fuimos a un mirador alejado de la ciudad ",
+          " las luces urbanas impiden ver bien las estrellas tenues. Extendimos mantas en el suelo y, ",
+          " revisamos un mapa celeste con una linterna de luz roja. Pasó casi una hora sin ver ningún destello; ",
+          " pronto cruzaron el cielo más de diez estrellas fugaces."
+        ],
+        blanks: [
+          { ans: "debido a que", cat: "causa", hint: "Espacio 1: Las luces de la ciudad explican por qué se alejaron.", exp: "Paso 1 listo: 'debido a que' indica la causa." },
+          { ans: "posteriormente", cat: "tiempo", hint: "Espacio 2: Revisar el mapa ocurrió enseguida de poner mantas.", exp: "Paso 2 listo: 'posteriormente' ordena las acciones." },
+          { ans: "sin embargo", cat: "contraste", hint: "Espacio 3: Tras esperar sin ver nada, aparecieron muchas.", exp: "Texto completo: 'sin embargo' marca el giro sorpresa." }
+        ],
+        extra: "asimismo"
+      },
+      {
+        title: "Cómo nace un libro",
+        segs: [
+          "Publicar un libro requiere el trabajo de muchas personas. ",
+          " el autor escribe la historia y revisa cada capítulo con cuidado. El editor corrige el estilo del texto; ",
+          " el ilustrador diseña la portada y los dibujos interiores. Las páginas se imprimen, se encuadernan y, ",
+          " los ejemplares llegan a las librerías y bibliotecas."
+        ],
+        blanks: [
+          { ans: "en primer lugar", cat: "tiempo", hint: "Espacio 1: Escribir el borrador es el paso inicial.", exp: "Paso 1 listo: 'en primer lugar' abre el proceso." },
+          { ans: "mientras tanto", cat: "tiempo", hint: "Espacio 2: Editar e ilustrar suceden en paralelo.", exp: "Paso 2 listo: 'mientras tanto' expresa simultaneidad." },
+          { ans: "por último", cat: "tiempo", hint: "Espacio 3: Llegar a las librerías cierra el proceso.", exp: "Texto completo: 'por último' señala la etapa final." }
+        ],
+        extra: "en cambio"
+      },
+      {
+        title: "El terremoto y la prevención",
+        segs: [
+          "México se ubica en una zona con placas tectónicas muy activas; ",
+          " es común que ocurran sismos en diversas regiones. No es posible predecir el momento exacto de un temblor; ",
+          " podemos prepararnos mediante simulacros constantes. Conocer las rutas de evacuación salva vidas; ",
+          " tener lista una mochila de emergencia brinda mayor seguridad."
+        ],
+        blanks: [
+          { ans: "por lo tanto", cat: "causa", hint: "Espacio 1: Los sismos son consecuencia de las placas activas.", exp: "Paso 1 listo: 'por lo tanto' enlaza causa y efecto." },
+          { ans: "sin embargo", cat: "contraste", hint: "Espacio 2: Aunque no se predigan, sí es posible prepararse.", exp: "Paso 2 listo: 'sin embargo' marca el contraste." },
+          { ans: "asimismo", cat: "adicion", hint: "Espacio 3: Suma la mochila de emergencia a las rutas.", exp: "Texto completo: 'asimismo' añade otra medida preventiva." }
+        ],
+        extra: "mientras tanto"
+      },
+      {
+        title: "El huerto urbano",
+        segs: [
+          "Los vecinos transformaron un terreno abandonado en un huerto comunitario. Limpiaron la maleza y prepararon la tierra; ",
+          " sembraron jitomates, lechugas y hierbas aromáticas. El proyecto unió a niños y adultos; ",
+          " varios abuelos compartieron sus secretos de jardinería. El lugar antes lucía descuidado; ",
+          " hoy es un espacio verde lleno de vida."
+        ],
+        blanks: [
+          { ans: "posteriormente", cat: "tiempo", hint: "Espacio 1: Sembrar vino después de limpiar y preparar la tierra.", exp: "Paso 1 listo: 'posteriormente' ordena los pasos." },
+          { ans: "incluso", cat: "adicion", hint: "Espacio 2: Destaca la participación extra de los abuelos.", exp: "Paso 2 listo: 'incluso' suma ese detalle especial." },
+          { ans: "en cambio", cat: "contraste", hint: "Espacio 3: Compara cómo lucía antes frente a cómo está hoy.", exp: "Texto completo: 'en cambio' marca el contraste." }
+        ],
+        extra: "debido a que"
+      },
+      {
+        title: "El torneo de robótica",
+        segs: [
+          "Nuestro robot escolar debía recorrer una pista con curvas cerradas. Al probarlo el jueves, una rueda se atascó ",
+          " un tornillo estaba flojo. Ajustamos la pieza con calma y probamos el código nuevo; ",
+          " el robot completó el circuito sin salirse de la línea. El esfuerzo en equipo dio frutos; ",
+          " recibimos un reconocimiento especial del jurado."
+        ],
+        blanks: [
+          { ans: "debido a que", cat: "causa", hint: "Espacio 1: El tornillo flojo explica por qué se atascó.", exp: "Paso 1 listo: 'debido a que' señala la causa." },
+          { ans: "posteriormente", cat: "tiempo", hint: "Espacio 2: Completar el circuito ocurrió tras el ajuste.", exp: "Paso 2 listo: 'posteriormente' ordena el avance." },
+          { ans: "en consecuencia", cat: "causa", hint: "Espacio 3: Recibir el premio fue resultado del esfuerzo.", exp: "Texto completo: 'en consecuencia' cierra con el efecto." }
+        ],
+        extra: "no obstante"
+      },
+      {
+        title: "Los arrecifes de coral",
+        segs: [
+          "Los arrecifes de coral parecen rocas marinas inmóviles; ",
+          " están formados por millones de organismos vivos muy delicados. Sirven de refugio a miles de peces; ",
+          " protegen las costas contra la fuerza del oleaje. El aumento de temperatura del mar los debilita; ",
+          " es urgente reducir la contaminación oceánica."
+        ],
+        blanks: [
+          { ans: "no obstante", cat: "contraste", hint: "Espacio 1: Parecen rocas, pero en realidad son seres vivos.", exp: "Paso 1 listo: 'no obstante' expresa el contraste." },
+          { ans: "además", cat: "adicion", hint: "Espacio 2: Suma proteger las costas a dar refugio a peces.", exp: "Paso 2 listo: 'además' agrega una función más." },
+          { ans: "por lo tanto", cat: "causa", hint: "Espacio 3: Reducir contaminación es la conclusión lógica.", exp: "Texto completo: 'por lo tanto' concluye la idea." }
+        ],
+        extra: "en primer lugar"
+      },
+      {
+        title: "La feria del libro",
+        segs: [
+          "El fin de semana asistimos a la feria del libro de la ciudad. Recorrimos los puestos de ciencia y literatura infantil; ",
+          " participamos en un taller de creación de cómics. Llevábamos una lista corta de títulos; ",
+          " descubrimos tantos autores interesantes que anotamos diez más. Compramos dos novelas y, ",
+          " asistimos a la firma de autógrafos."
+        ],
+        blanks: [
+          { ans: "asimismo", cat: "adicion", hint: "Espacio 1: Suma el taller de cómics al recorrido.", exp: "Paso 1 listo: 'asimismo' añade la segunda actividad." },
+          { ans: "sin embargo", cat: "contraste", hint: "Espacio 2: La lista era corta, pero encontraron muchos más.", exp: "Paso 2 listo: 'sin embargo' marca el contraste." },
+          { ans: "por último", cat: "tiempo", hint: "Espacio 3: La firma de autógrafos cerró la visita.", exp: "Texto completo: 'por último' señala el final." }
+        ],
+        extra: "debido a que"
+      },
+      {
+        title: "Energías limpias",
+        segs: [
+          "El carbón y el petróleo generan gases que contaminan el aire; ",
+          " la energía solar y la eólica aprovechan recursos renovables. Instalar paneles solares requiere una inversión inicial; ",
+          " a largo plazo ahorran dinero y cuidan el ambiente. Cada vez más escuelas adoptan estas tecnologías; ",
+          " algunas ya iluminan sus patios con energía del sol."
+        ],
+        blanks: [
+          { ans: "en cambio", cat: "contraste", hint: "Espacio 1: Compara combustibles contaminantes frente a limpias.", exp: "Paso 1 listo: 'en cambio' contrapone ambos tipos." },
+          { ans: "no obstante", cat: "contraste", hint: "Espacio 2: Pese a la inversión inicial, traen grandes beneficios.", exp: "Paso 2 listo: 'no obstante' marca el contraste." },
+          { ans: "incluso", cat: "adicion", hint: "Espacio 3: Añade un ejemplo concreto y llamativo.", exp: "Texto completo: 'incluso' resalta ese dato." }
+        ],
+        extra: "mientras tanto"
+      },
+      {
+        title: "El ensayo del coro",
+        segs: [
+          "El coro escolar preparó una canción tradicional para la ceremonia cívica. ",
+          " realizamos ejercicios de respiración para cuidar la voz. Las voces agudas practicaban el estribillo; ",
+          " las voces graves afinaban el acompañamiento. Al final cantamos todos juntos y, ",
+          " el público nos brindó un largo aplauso."
+        ],
+        blanks: [
+          { ans: "en primer lugar", cat: "tiempo", hint: "Espacio 1: Calentar la voz es siempre el paso inicial.", exp: "Paso 1 listo: 'en primer lugar' abre la secuencia." },
+          { ans: "mientras tanto", cat: "tiempo", hint: "Espacio 2: Ambos grupos practicaban en paralelo.", exp: "Paso 2 listo: 'mientras tanto' muestra simultaneidad." },
+          { ans: "en consecuencia", cat: "causa", hint: "Espacio 3: El aplauso fue el resultado de cantar bien juntos.", exp: "Texto completo: 'en consecuencia' indica el efecto." }
+        ],
+        extra: "en cambio"
+      },
+      {
+        title: "Los inventos cotidianos",
+        segs: [
+          "Muchos objetos que usamos a diario surgieron por pura curiosidad. La brújula ayudó a los navegantes a orientarse en alta mar; ",
+          " la imprenta permitió difundir libros a miles de personas. Hoy tenemos computadoras muy veloces; ",
+          " seguimos necesitando la creatividad humana para resolver problemas. Investigar cómo funcionan las cosas despierta el ingenio; ",
+          " puede inspirar a los inventores del futuro."
+        ],
+        blanks: [
+          { ans: "asimismo", cat: "adicion", hint: "Espacio 1: Suma el aporte de la imprenta al de la brújula.", exp: "Paso 1 listo: 'asimismo' agrega otro gran invento." },
+          { ans: "sin embargo", cat: "contraste", hint: "Espacio 2: Pese a la tecnología veloz, la creatividad sigue siendo clave.", exp: "Paso 2 listo: 'sin embargo' expresa el contraste." },
+          { ans: "además", cat: "adicion", hint: "Espacio 3: Suma un beneficio extra de investigar.", exp: "Texto completo: 'además' cierra añadiendo una idea." }
+        ],
+        extra: "debido a que"
+      },
+      {
+        title: "Una visita al planetario",
+        segs: [
+          "El viernes visitamos el planetario de la ciudad ",
+          " estábamos estudiando los movimientos de rotación y traslación. Observamos una proyección en el domo gigante; ",
+          " pudimos tocar una réplica real de un meteorito. La función terminó rápido; ",
+          " regresamos a la escuela llenos de preguntas fascinantes."
+        ],
+        blanks: [
+          { ans: "debido a que", cat: "causa", hint: "Espacio 1: Estudiar ese tema explica el motivo de la visita.", exp: "Paso 1 listo: 'debido a que' indica la causa." },
+          { ans: "incluso", cat: "adicion", hint: "Espacio 2: Agrega una experiencia extra muy llamativa.", exp: "Paso 2 listo: 'incluso' resalta ese momento." },
+          { ans: "no obstante", cat: "contraste", hint: "Espacio 3: Aunque duró poco, despertó mucha curiosidad.", exp: "Texto completo: 'no obstante' marca el contraste." }
+        ],
+        extra: "por último"
+      },
+      {
+        title: "El puente peatonal",
+        segs: [
+          "Los vecinos solicitaron un puente peatonal frente a la escuela ",
+          " la avenida tenía demasiado tráfico por las mañanas. Los ingenieros revisaron el terreno y, ",
+          " comenzaron la construcción de las rampas de acceso. La obra tomó varios meses; ",
+          " hoy los estudiantes cruzan con total seguridad."
+        ],
+        blanks: [
+          { ans: "debido a que", cat: "causa", hint: "Espacio 1: El tráfico explica por qué pidieron el puente.", exp: "Paso 1 listo: 'debido a que' presenta el motivo." },
+          { ans: "posteriormente", cat: "tiempo", hint: "Espacio 2: Construir las rampas siguió a revisar el terreno.", exp: "Paso 2 listo: 'posteriormente' ordena los hechos." },
+          { ans: "sin embargo", cat: "contraste", hint: "Espacio 3: Pese a tardar meses, el resultado valió la pena.", exp: "Texto completo: 'sin embargo' señala el contraste." }
+        ],
+        extra: "asimismo"
+      },
+      {
+        title: "El valor de la lectura",
+        segs: [
+          "Leer quince minutos cada día parece un esfuerzo pequeño; ",
+          " produce grandes cambios en nuestra manera de pensar y expresarnos. Mejora la ortografía y la memoria; ",
+          " nos permite viajar a otras épocas sin salir de casa. Elegir temas que nos apasionen hace más divertido el hábito; ",
+          " vale la pena visitar la biblioteca cada semana."
+        ],
+        blanks: [
+          { ans: "no obstante", cat: "contraste", hint: "Espacio 1: Aunque parece poco tiempo, genera grandes cambios.", exp: "Paso 1 listo: 'no obstante' marca el contraste." },
+          { ans: "además", cat: "adicion", hint: "Espacio 2: Suma imaginar otras épocas a mejorar la memoria.", exp: "Paso 2 listo: 'además' agrega otro beneficio." },
+          { ans: "por lo tanto", cat: "causa", hint: "Espacio 3: Visitar la biblioteca es la conclusión lógica.", exp: "Texto completo: 'por lo tanto' cierra la reflexión." }
+        ],
+        extra: "mientras tanto"
+      }
+    ];
+
+    /* ============================================================
+       ESTADO DEL JUEGO
+       ============================================================ */
+    let currentLevel = 1;
+    let pool = [];
+    let currentIndex = 0;
+    let score = 0;
+    let totalQuestions = 0;
+    let hadMistakeOnCurrent = false;
+    let currentBlankIndex = 0; // Solo para Nivel 3
+
+    /* ============================================================
+       UTILIDADES
+       ============================================================ */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function playTone(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === "ok") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.22);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.22);
+        } else if (type === "err") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.linearRampToValueAtTime(175, ctx.currentTime + 0.15);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.18);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.18);
+        }
+      } catch (e) {}
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+
+      const isHome = (id === "screen-home");
+      const isGame = (id === "screen-game");
+
+      document.getElementById("btn-aula-magica").style.display = isHome ? "inline-flex" : "none";
+      document.getElementById("btn-regreso-menu").style.display = isHome ? "none" : "inline-flex";
+      document.getElementById("btn-open-guide").style.display = isGame ? "inline-flex" : "none";
+    }
+
+    function toggleGuideModal(open) {
+      document.getElementById("guide-modal").classList.toggle("open", open);
+    }
+
+    function goHome() {
+      toggleGuideModal(false);
+      showScreen("screen-home");
+    }
+
+    /* ============================================================
+       INICIO Y RENDERIZADO DE NIVELES
+       ============================================================ */
+    function startLevel(level) {
+      currentLevel = level;
+      currentIndex = 0;
+      score = 0;
+
+      if (level === 1 || level === 2) {
+        pool = shuffleArray(SENTENCES_BANK).slice(0, QUESTIONS_PER_ROUND);
+        totalQuestions = pool.length;
+      } else {
+        pool = shuffleArray(STORIES_BANK).slice(0, STORIES_PER_ROUND);
+        totalQuestions = pool.reduce((acc, s) => acc + s.blanks.length, 0);
+      }
+
+      document.getElementById("hud-level").textContent = "Nivel " + level;
+      showScreen("screen-game");
+      renderCurrentItem();
+    }
+
+    function renderCurrentItem() {
+      hadMistakeOnCurrent = false;
+      currentBlankIndex = 0;
+
+      const feedbackBox = document.getElementById("feedback-box");
+      feedbackBox.className = "feedback-box";
+      document.getElementById("btn-next").style.display = "none";
+
+      const totalSteps = pool.length;
+      const prefix = (currentLevel === 3) ? "Texto " : "Oración ";
+      document.getElementById("hud-progress").textContent = prefix + (currentIndex + 1) + " / " + totalSteps;
+      document.getElementById("hud-score").textContent = "Puntos: " + score;
+      document.getElementById("progress-fill").style.width = ((currentIndex / totalSteps) * 100) + "%";
+
+      if (currentLevel === 3) {
+        renderStoryItem(pool[currentIndex]);
+      } else {
+        renderSingleItem(pool[currentIndex]);
+      }
+    }
+
+    function renderSingleItem(item) {
+      document.getElementById("story-title").style.display = "none";
+      const box = document.getElementById("sentence-box");
+      box.className = "sentence-box";
+      box.innerHTML = `${item.p1} <span id="slot-0" class="bridge-slot active-slot">___</span> ${item.p2}`;
+
+      document.getElementById("options-label").textContent = "Toca el conector que mejor une la idea:";
+      const grid = document.getElementById("options-grid");
+      grid.innerHTML = "";
+
+      const opts = (currentLevel === 1)
+        ? [item.ans, item.d1]
+        : [item.ans, ...item.d2];
+
+      shuffleArray(opts).forEach(word => {
+        const btn = document.createElement("button");
+        btn.className = "chip-btn";
+        btn.textContent = word;
+        btn.onclick = () => checkSingleAnswer(word, btn, item);
+        grid.appendChild(btn);
+      });
+    }
+
+    function checkSingleAnswer(word, btn, item) {
+      if (word === item.ans) {
+        playTone("ok");
+        const slot = document.getElementById("slot-0");
+        slot.textContent = word;
+        slot.className = "bridge-slot filled " + item.cat;
+
+        score += hadMistakeOnCurrent ? 5 : 10;
+        document.getElementById("hud-score").textContent = "Puntos: " + score;
+
+        document.querySelectorAll(".chip-btn").forEach(b => b.disabled = true);
+        showFeedback("correct", item.exp);
+        document.getElementById("btn-next").style.display = "inline-flex";
+      } else {
+        playTone("err");
+        hadMistakeOnCurrent = true;
+        btn.classList.remove("shake");
+        void btn.offsetWidth;
+        btn.classList.add("shake");
+        showFeedback("hint", item.hint);
+      }
+    }
+
+    function renderStoryItem(story) {
+      const titleEl = document.getElementById("story-title");
+      titleEl.textContent = story.title;
+      titleEl.style.display = "block";
+
+      const box = document.getElementById("sentence-box");
+      box.className = "sentence-box story-mode";
+
+      let html = "";
+      for (let i = 0; i < story.segs.length; i++) {
+        html += story.segs[i];
+        if (i < story.blanks.length) {
+          const activeClass = (i === 0) ? "active-slot" : "";
+          html += `<span id="slot-${i}" class="bridge-slot ${activeClass}">(${i + 1}) ___</span>`;
+        }
+      }
+      box.innerHTML = html;
+
+      document.getElementById("options-label").textContent = "Elige el conector para el espacio (1):";
+      const grid = document.getElementById("options-grid");
+      grid.innerHTML = "";
+
+      const opts = [
+        story.blanks[0].ans,
+        story.blanks[1].ans,
+        story.blanks[2].ans,
+        story.extra
+      ];
+
+      shuffleArray(opts).forEach(word => {
+        const btn = document.createElement("button");
+        btn.className = "chip-btn";
+        btn.textContent = word;
+        btn.onclick = () => checkStoryAnswer(word, btn, story);
+        grid.appendChild(btn);
+      });
+    }
+
+    function checkStoryAnswer(word, btn, story) {
+      const blank = story.blanks[currentBlankIndex];
+
+      if (word === blank.ans) {
+        playTone("ok");
+        const slot = document.getElementById("slot-" + currentBlankIndex);
+        slot.textContent = word;
+        slot.className = "bridge-slot filled " + blank.cat;
+
+        btn.disabled = true;
+        score += hadMistakeOnCurrent ? 5 : 10;
+        document.getElementById("hud-score").textContent = "Puntos: " + score;
+
+        showFeedback("correct", blank.exp);
+        hadMistakeOnCurrent = false;
+        currentBlankIndex++;
+
+        if (currentBlankIndex < story.blanks.length) {
+          const nextSlot = document.getElementById("slot-" + currentBlankIndex);
+          nextSlot.classList.add("active-slot");
+          document.getElementById("options-label").textContent =
+            "Ahora elige el conector para el espacio (" + (currentBlankIndex + 1) + "):";
+        } else {
+          document.querySelectorAll(".chip-btn").forEach(b => b.disabled = true);
+          document.getElementById("options-label").textContent = "Texto terminado. Léelo completo para comprobar su coherencia.";
+          document.getElementById("btn-next").style.display = "inline-flex";
+        }
+      } else {
+        playTone("err");
+        hadMistakeOnCurrent = true;
+        btn.classList.remove("shake");
+        void btn.offsetWidth;
+        btn.classList.add("shake");
+        showFeedback("hint", blank.hint);
+      }
+    }
+
+    function showFeedback(type, message) {
+      const box = document.getElementById("feedback-box");
+      const icon = document.getElementById("feedback-icon");
+      const text = document.getElementById("feedback-text");
+
+      box.className = "feedback-box show " + type;
+      text.textContent = message;
+
+      if (type === "correct") {
+        icon.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`;
+      } else {
+        icon.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+      }
+    }
+
+    function nextItem() {
+      currentIndex++;
+      if (currentIndex < pool.length) {
+        renderCurrentItem();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      document.getElementById("progress-fill").style.width = "100%";
+      showScreen("screen-results");
+
+      const maxScore = totalQuestions * 10;
+      const pct = Math.round((score / maxScore) * 100);
+      const starsCount = pct >= 90 ? 3 : pct >= 65 ? 2 : 1;
+
+      const starsRow = document.getElementById("stars-row");
+      starsRow.innerHTML = "";
+      for (let i = 1; i <= 3; i++) {
+        const filled = i <= starsCount;
+        starsRow.innerHTML += `
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="${filled ? '#f59e0b' : '#e2e8f0'}" stroke="${filled ? '#d97706' : '#cbd5e1'}" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>`;
+      }
+
+      document.getElementById("results-title").textContent =
+        starsCount === 3 ? "Dominaste los conectores" :
+        starsCount === 2 ? "Muy buen trabajo" : "Buen intento, sigue practicando";
+
+      document.getElementById("results-score").textContent = `Puntaje: ${score} / ${maxScore} (${pct}%)`;
+      document.getElementById("results-msg").textContent =
+        currentLevel < 3
+          ? "Ya puedes pasar al siguiente reto o repetir este nivel con nuevas oraciones al azar."
+          : "Completaste los textos en cadena. Puedes jugar de nuevo para descubrir otros párrafos.";
+
+      document.getElementById("btn-next-level").style.display = (currentLevel < 3) ? "inline-flex" : "none";
+    }
+  </script>
+</body>
+</html>
