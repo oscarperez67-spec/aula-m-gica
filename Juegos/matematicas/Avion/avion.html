@@ -2,30 +2,50 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Aula Mágica - Aviador Matemático</title>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #3498db;
-            --secondary: #f1c40f;
-            --text-dark: #2c3e50;
-            --sky-top: #87CEEB;
-            --sky-bottom: #E0F6FF;
+            --primary: #2f8fe0;
+            --primary-dark: #1f6db3;
+            --secondary: #ffc93c;
+            --text-dark: #26425e;
+            --sky-top: #5db8f2;
+            --sky-bottom: #d9f3ff;
         }
 
         * {
             box-sizing: border-box;
-            font-family: 'Nunito', sans-serif;
+            font-family: 'Fredoka', 'Nunito', sans-serif;
             user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
             touch-action: none;
         }
 
-        body {
+        html, body {
             margin: 0;
             padding: 0;
             background-color: #333;
-            overflow: hidden; 
+            overflow: hidden;
+        }
+
+        /* Evita que el navegador del celular "rebote" o mueva la pantalla */
+        body {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            overscroll-behavior: none;
+        }
+
+        /* Sonda invisible para conocer el área segura inferior (barra de gestos del celular/tablet) */
+        #safe-probe {
+            position: fixed;
+            left: 0; bottom: 0;
+            width: 0;
+            height: env(safe-area-inset-bottom, 0px);
+            visibility: hidden;
+            pointer-events: none;
         }
 
         #orientation-warning {
@@ -41,7 +61,7 @@
             flex-direction: column;
             padding: 20px;
         }
-        
+
         @media (orientation: portrait) {
             #orientation-warning { display: flex; }
             .app-container { display: none !important; }
@@ -50,6 +70,7 @@
         .app-container {
             width: 100vw;
             height: 100vh;
+            height: 100dvh;
             background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom));
             position: relative;
             overflow: hidden;
@@ -66,74 +87,80 @@
         .ui-layer {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none; 
+            pointer-events: none;
             display: flex;
             flex-direction: column;
         }
 
-        /* Modificaciones al HUD para incluir el botón de salir */
+        /* HUD (respeta las esquinas/notch del celular en horizontal) */
         .hud {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px;
+            padding: 12px max(15px, env(safe-area-inset-right)) 12px max(15px, env(safe-area-inset-left));
             z-index: 10;
             pointer-events: none;
         }
-        
-        .hud > * {
-            pointer-events: auto; /* Solo los elementos del HUD reaccionan a clics, no el contenedor */
-        }
-        
+
+        .hud > * { pointer-events: auto; }
+
         .btn-game-back {
-            background-color: #e74c3c;
+            background-color: #ff5a4d;
             color: white;
             border: none;
-            padding: 10px 15px;
-            border-radius: 12px;
-            font-weight: bold;
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-weight: 700;
             font-size: 16px;
-            box-shadow: 0 4px 0 #c0392b;
+            box-shadow: 0 4px 0 #c93a2e;
             cursor: pointer;
             transition: transform 0.1s;
         }
-        .btn-game-back:active { transform: translateY(2px); box-shadow: 0 0px 0 transparent; }
+        .btn-game-back:active { transform: translateY(2px); box-shadow: 0 0 0 transparent; }
 
         .operation-board {
-            background: white;
-            padding: 5px 25px;
-            border-radius: 20px;
-            font-size: 40px;
-            font-weight: 900;
-            color: var(--primary);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            background: linear-gradient(to bottom, #ffffff, #fff6d6);
+            padding: 4px 26px;
+            border-radius: 22px;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            box-shadow: 0 6px 0 #e0a800, 0 10px 18px rgba(0,0,0,0.18);
             border: 4px solid var(--secondary);
             text-align: center;
-            min-width: 150px;
+            min-width: 190px;
+            white-space: nowrap;
+        }
+        .operation-board.pop { animation: pop 0.45s ease-out; }
+        @keyframes pop {
+            0%   { transform: scale(0.7); }
+            60%  { transform: scale(1.12); }
+            100% { transform: scale(1); }
         }
 
         .stats-board {
             background: rgba(255, 255, 255, 0.95);
-            padding: 10px 15px;
-            border-radius: 15px;
-            font-weight: bold;
+            padding: 8px 14px;
+            border-radius: 16px;
+            font-weight: 600;
             font-size: 18px;
             color: var(--text-dark);
             text-align: right;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 0 rgba(0,0,0,0.12), 0 8px 14px rgba(0,0,0,0.12);
         }
 
-        .lives { color: #e74c3c; font-size: 22px; margin-top: 5px; letter-spacing: 2px; }
+        .lives { color: #e74c3c; font-size: 22px; margin-top: 3px; letter-spacing: 2px; }
 
-        /* MODIFICACIÓN: Permitir desplazamiento (scroll) en las pantallas */
+        /* Pantallas (con scroll por si no caben) */
         .screen {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(255, 255, 255, 0.85);
-            overflow-y: auto; /* Activa el scroll si es necesario */
-            pointer-events: auto; 
+            background: linear-gradient(to bottom, rgba(93,184,242,0.45), rgba(255,255,255,0.7));
+            overflow-y: auto;
+            pointer-events: auto;
             z-index: 20;
-            backdrop-filter: blur(5px);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
             transition: opacity 0.3s;
         }
 
@@ -150,19 +177,35 @@
 
         .screen.hidden { opacity: 0; pointer-events: none; }
 
+        .hero-plane {
+            width: 150px;
+            height: auto;
+            margin-bottom: 4px;
+            font-size: 80px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 8px rgba(0,0,0,0.2));
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50%      { transform: translateY(-14px) rotate(3deg); }
+        }
+
         .title {
-            color: var(--primary);
-            font-size: 45px;
-            font-weight: 900;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 0px white;
+            color: #fff;
+            font-size: 50px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            -webkit-text-stroke: 9px var(--primary-dark);
+            paint-order: stroke fill;
+            text-shadow: 0 6px 0 rgba(31,109,179,0.55);
+            line-height: 1.05;
         }
 
         .subtitle {
-            font-size: 20px;
-            font-weight: bold;
+            font-size: 21px;
+            font-weight: 600;
             color: var(--text-dark);
-            margin-bottom: 30px;
+            margin: 0 0 26px 0;
         }
 
         .btn-container {
@@ -172,32 +215,32 @@
             flex-wrap: wrap;
             justify-content: center;
         }
-        
+
         .btn {
             background-color: #2ecc71;
             color: white;
             padding: 15px 30px;
             font-size: 22px;
-            font-weight: 900;
+            font-weight: 700;
             border: none;
-            border-radius: 20px;
+            border-radius: 22px;
             cursor: pointer;
-            box-shadow: 0 6px 0 #27ae60;
+            box-shadow: 0 6px 0 #229954, 0 12px 16px rgba(0,0,0,0.15);
             transition: transform 0.1s;
             width: 100%;
             max-width: 280px;
             flex-shrink: 0;
         }
         .btn-mixed {
-            background-color: #9b59b6;
-            box-shadow: 0 6px 0 #8e44ad;
+            background-color: #a05fd0;
+            box-shadow: 0 6px 0 #7d3fae, 0 12px 16px rgba(0,0,0,0.15);
         }
-        .btn:active { transform: translateY(4px); box-shadow: 0 0px 0 transparent; }
-        
+        .btn:active { transform: translateY(4px); box-shadow: 0 0 0 transparent; }
+
         .btn-exit {
-            background-color: #ecf0f1;
-            color: #7f8c8d;
-            box-shadow: 0 4px 0 #bdc3c7;
+            background-color: #ffffff;
+            color: #6c7f8f;
+            box-shadow: 0 4px 0 #b8c4cc;
             font-size: 18px;
             max-width: 280px;
         }
@@ -205,11 +248,11 @@
         .game-over-stats {
             background: white;
             padding: 20px;
-            border-radius: 20px;
+            border-radius: 22px;
             border: 4px dashed #e74c3c;
             margin-bottom: 20px;
             width: 100%;
-            max-width: 320px;
+            max-width: 340px;
         }
 
         /* === MODAL DE PAUSA / SALIR === */
@@ -217,8 +260,8 @@
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
             background: rgba(0, 0, 0, 0.6);
-            display: none; /* Se cambia a flex con JS */
-            overflow-y: auto; /* Permite deslizar si no cabe */
+            display: none;
+            overflow-y: auto;
             padding: 20px;
             z-index: 30;
             pointer-events: auto;
@@ -232,34 +275,35 @@
             max-width: 320px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.3);
             border: 4px solid var(--primary);
-            margin: auto; /* Centra el contenido en el contenedor flex/scroll */
+            margin: auto;
         }
         .modal-box h2 { color: var(--primary); font-size: 24px; margin: 0 0 10px 0; }
-        .modal-box p { color: var(--text-dark); font-size: 16px; margin-bottom: 20px; font-weight: bold; }
+        .modal-box p { color: var(--text-dark); font-size: 16px; margin-bottom: 20px; font-weight: 600; }
         .modal-buttons { display: flex; flex-direction: column; gap: 10px; }
-        
+
         .btn-modal {
-            padding: 12px; font-size: 18px; font-weight: 900;
+            padding: 12px; font-size: 18px; font-weight: 700;
             border: none; border-radius: 12px; cursor: pointer; transition: transform 0.1s;
         }
-        .btn-modal:active { transform: translateY(2px); box-shadow: 0 0px 0 transparent !important; }
-        .btn-modal-cancel { background: #2ecc71; color: white; box-shadow: 0 5px 0 #27ae60; }
-        .btn-modal-confirm { background: #e74c3c; color: white; box-shadow: 0 5px 0 #c0392b; }
+        .btn-modal:active { transform: translateY(2px); box-shadow: 0 0 0 transparent !important; }
+        .btn-modal-cancel { background: #2ecc71; color: white; box-shadow: 0 5px 0 #229954; }
+        .btn-modal-confirm { background: #ff5a4d; color: white; box-shadow: 0 5px 0 #c93a2e; }
 
         /* === AJUSTES PARA PANTALLAS PEQUEÑAS (CELULARES EN HORIZONTAL) === */
         @media (max-height: 500px) {
-            .title { font-size: 24px; margin-bottom: 5px; } /* Título más pequeño */
-            .subtitle { font-size: 14px; margin-bottom: 10px; } /* Subtítulo más pequeño */
-            .btn { font-size: 14px; padding: 8px 15px; max-width: 200px; } /* Botones más compactos */
-            .btn-exit { font-size: 12px; max-width: 200px; }
+            .hero-plane { width: 70px; font-size: 40px; margin-bottom: 0; }
+            .title { font-size: 28px; -webkit-text-stroke-width: 6px; margin-bottom: 4px; }
+            .subtitle { font-size: 14px; margin-bottom: 10px; }
+            .btn { font-size: 15px; padding: 8px 15px; max-width: 210px; border-radius: 16px; box-shadow: 0 4px 0 #229954; }
+            .btn-mixed { box-shadow: 0 4px 0 #7d3fae; }
+            .btn-exit { font-size: 12px; max-width: 210px; box-shadow: 0 3px 0 #b8c4cc; }
             .btn-container { gap: 8px; margin-bottom: 8px; }
-            
-            /* HUD MUCHO MÁS COMPACTO */
-            .hud { padding: 5px 10px; } /* Menos espacio alrededor del HUD */
-            .operation-board { font-size: 22px; padding: 3px 10px; min-width: 80px; border-width: 2px; } /* Operación más chica */
-            .stats-board { font-size: 12px; padding: 3px 8px; } /* Estadísticas más chicas */
-            .lives { font-size: 14px; margin-top: 2px; letter-spacing: 1px; } /* Corazones más chicos */
-            .btn-game-back { font-size: 12px; padding: 5px 10px; } /* Botón salir más chico */
+
+            .hud { padding: 5px max(10px, env(safe-area-inset-right)) 5px max(10px, env(safe-area-inset-left)); }
+            .operation-board { font-size: 24px; padding: 2px 12px; min-width: 120px; border-width: 3px; border-radius: 16px; box-shadow: 0 4px 0 #e0a800; }
+            .stats-board { font-size: 12px; padding: 3px 8px; }
+            .lives { font-size: 14px; margin-top: 2px; letter-spacing: 1px; }
+            .btn-game-back { font-size: 12px; padding: 5px 10px; }
 
             .modal-box { padding: 15px; }
             .modal-box h2 { font-size: 18px; }
@@ -267,10 +311,11 @@
             .btn-modal { padding: 8px; font-size: 14px; }
             .game-over-stats { padding: 10px; margin-bottom: 10px; }
         }
-
     </style>
 </head>
 <body>
+
+<div id="safe-probe"></div>
 
 <div id="orientation-warning" onclick="this.style.display='none'; document.querySelector('.app-container').style.display='block'; setTimeout(resizeCanvas, 200);">
     <div style="font-size: 80px; margin-bottom: 20px;">🔄</div>
@@ -285,7 +330,7 @@
     <div class="ui-layer">
         <div class="hud" id="hud" style="display: none;">
             <button class="btn-game-back" onclick="pauseAndConfirmExit()">⬅ Salir</button>
-            <div class="operation-board" id="operation-display">2 + 3</div>
+            <div class="operation-board" id="operation-display">2 + 3 = ?</div>
             <div class="stats-board">
                 <div>Nivel: <span id="level-display">1</span></div>
                 <div>Buenas: <span id="score-display">0</span></div>
@@ -295,14 +340,15 @@
 
         <div id="screen-start" class="screen">
             <div class="screen-content">
+                <img class="hero-plane" src="avion.png" alt="" onerror="this.outerHTML='<div class=&quot;hero-plane&quot;>✈️</div>'">
                 <h1 class="title">Aviador Matemático</h1>
                 <p class="subtitle">¡Atrapa la nube correcta y esquiva las equivocadas!</p>
-                
+
                 <div class="btn-container">
                     <button class="btn" onclick="startGame('sumas')">✈️ Volar Sumas</button>
                     <button class="btn btn-mixed" onclick="startGame('mixto')">🌪️ Volar Sumas y Restas</button>
                 </div>
-                
+
                 <!-- Cambia 'tu_pagina_principal.html' por el enlace real de tu menú -->
                 <button class="btn btn-exit" onclick="window.location.href='../matematicas.html'">← Regresar a Aula Mágica</button>
             </div>
@@ -310,12 +356,12 @@
 
         <div id="screen-gameover" class="screen hidden">
             <div class="screen-content">
-                <h1 class="title" id="end-title" style="color: #e74c3c;">¡Aterrizaje Forzoso!</h1>
-                
+                <h1 class="title" id="end-title" style="color: #fff;">¡Aterrizaje Forzoso!</h1>
+
                 <div class="game-over-stats" id="end-stats-box">
-                    <p style="margin: 0; font-size: 20px; font-weight: bold;" id="end-level-text">Llegaste al Nivel: <span id="final-level" style="color: var(--primary);">1</span></p>
-                    <p style="margin: 10px 0 0 0; font-size: 20px; font-weight: bold;">Respuestas Buenas: <span id="final-score" style="color: #2ecc71;">0</span></p>
-                    <p style="margin: 10px 0 0 0; font-size: 20px; font-weight: bold; display: none;" id="end-errors-text">Vidas perdidas: <span id="final-errors" style="color: #e74c3c;">0</span></p>
+                    <p style="margin: 0; font-size: 20px; font-weight: 600;" id="end-level-text">Llegaste al Nivel: <span id="final-level" style="color: var(--primary);">1</span></p>
+                    <p style="margin: 10px 0 0 0; font-size: 20px; font-weight: 600;">Respuestas Buenas: <span id="final-score" style="color: #2ecc71;">0</span></p>
+                    <p style="margin: 10px 0 0 0; font-size: 20px; font-weight: 600; display: none;" id="end-errors-text">Vidas perdidas: <span id="final-errors" style="color: #e74c3c;">0</span></p>
                 </div>
 
                 <div class="btn-container">
@@ -342,12 +388,14 @@
 <script>
     const canvas = document.getElementById('game-canvas');
     const ctx = canvas.getContext('2d');
-    
+    const appContainer = document.querySelector('.app-container');
+    const safeProbe = document.getElementById('safe-probe');
+
     const uiHud = document.getElementById('hud');
     const screenStart = document.getElementById('screen-start');
     const screenGameOver = document.getElementById('screen-gameover');
     const exitModal = document.getElementById('exit-modal');
-    
+
     const operationDisplay = document.getElementById('operation-display');
     const scoreDisplay = document.getElementById('score-display');
     const levelDisplay = document.getElementById('level-display');
@@ -359,48 +407,72 @@
     // Variables de Estado del Juego
     let isPlaying = false;
     let isPaused = false;
-    let animationId;
     let score = 0;
     let lives = 3;
     let level = 1;
-    let currentGameMode = 'sumas'; 
-    
-    let baseSpeed = 1.5; 
-    let cloudSpawnTimer = 0;
-    let spawnInterval = 100;
-    let correctCloudCounter = 0;
+    let currentGameMode = 'sumas';
+
+    let baseSpeed = 1.5;
+    let nextWaveIn = 0;      // milisegundos de espera antes de la siguiente tanda de nubes
+    let lastWave = null;     // nube de referencia de la última tanda
+    let hudTick = 0;
 
     let currentMath = { a: 0, b: 0, ans: 0 };
-    
-    // Escala global dinámica para gráficos de Canvas
+
+    // Tamaño lógico de la pantalla y escala
+    let W = 0, H = 0, dpr = 1;
     let globalScale = 1;
-    // Límites dinámicos para el vuelo
-    let topBound = 130;
-    let bottomBound = 60;
+    let hudBottom = 120;     // dónde termina el HUD (el avión no sube más allá)
+    let safeBottom = 0;      // área segura inferior del dispositivo
 
-    function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        
-        // Calcular la escala de los gráficos según la altura de la pantalla
-        // Tomamos 700px como una altura "estándar" base.
-        globalScale = canvas.height / 700;
-        // Evitamos que se hagan microscópicos o excesivamente gigantes
-        globalScale = Math.max(0.4, Math.min(globalScale, 1.2)); 
+    let time = 0;
+    let scrollPx = 0;
+    let flash = null;
+    let fx = [];
+    let deco = [];
+    let plane = null;
+    let clouds = [];
 
-        // ¡NUEVO!: Si la pantalla es bajita (celular), ajustamos los límites y el HUD
-        if (canvas.height < 500) {
-            // Límite superior más pequeño porque el HUD ahora es más compacto
-            topBound = 70;   
-            // Límite inferior AUMENTADO para que el avión NO se pierda abajo
-            bottomBound = 50; 
+    const CLOUD_TINTS = ['#e3f1ff', '#ffe9f1', '#fff7d6', '#e2fbec'];
+    const PRAISE = ['¡Bien!', '¡Genial!', '¡Súper!', '¡Excelente!', '¡Eso!'];
+
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+    function measureHud() {
+        const r = uiHud.getBoundingClientRect();
+        if (uiHud.style.display !== 'none' && r.height > 0) {
+            hudBottom = r.bottom;
         } else {
-            topBound = 130;
-            bottomBound = 60;
+            hudBottom = H < 500 ? 64 : 120;
         }
     }
+
+    function resizeCanvas() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        // Altura REAL visible (así la barra del navegador no tapa la parte de abajo)
+        appContainer.style.height = H + 'px';
+
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        globalScale = clamp(H / 700, 0.55, 1.2);
+        safeBottom = safeProbe.offsetHeight || 0;
+
+        measureHud();
+        initDeco();
+        if (plane) plane.clamp();
+    }
     window.addEventListener('resize', () => { setTimeout(resizeCanvas, 100); });
+    window.addEventListener('orientationchange', () => { setTimeout(resizeCanvas, 300); });
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', () => { setTimeout(resizeCanvas, 100); });
+    }
     resizeCanvas();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureHud);
 
     // === MODAL DE PAUSA ===
     function pauseAndConfirmExit() {
@@ -416,158 +488,354 @@
     function quitToMenu() {
         isPaused = false;
         isPlaying = false;
+        clouds = [];
+        fx = [];
         exitModal.style.display = 'none';
         showStartMenu();
+    }
+
+    // === DIBUJO DE NUBES (forma esponjosa compartida) ===
+    const PUFFS = [[0, 0, 45], [-30, 10, 30], [30, 10, 30], [0, -20, 35], [-52, 18, 20], [52, 18, 20]];
+
+    function puffPath(x, y, s, dx = 0, dy = 0) {
+        ctx.beginPath();
+        for (const [px, py, pr] of PUFFS) {
+            const cx = x + px * s + dx;
+            const cy = y + py * s + dy;
+            ctx.moveTo(cx + pr * s, cy);
+            ctx.arc(cx, cy, pr * s, 0, Math.PI * 2);
+        }
+    }
+
+    // === FONDO DECORATIVO (nubes lejanas, sol y colinas) ===
+    function initDeco() {
+        deco = [];
+        const count = Math.max(7, Math.round(W / 120));
+        for (let i = 0; i < count; i++) {
+            const far = i % 2 === 0;
+            deco.push({
+                x: Math.random() * W,
+                y: Math.random() * H * 0.85,
+                s: (far ? 0.4 + Math.random() * 0.3 : 0.75 + Math.random() * 0.45) * globalScale,
+                v: far ? 0.15 + Math.random() * 0.15 : 0.4 + Math.random() * 0.3,
+                a: far ? 0.45 : 0.7
+            });
+        }
+        deco.sort((p, q) => p.v - q.v);
+    }
+
+    function hill(color, amp, base, freq, speed) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        for (let x = 0; x <= W + 12; x += 12) {
+            ctx.lineTo(x, H - base + Math.sin((x + scrollPx * speed) * freq) * amp);
+        }
+        ctx.lineTo(W, H);
+        ctx.closePath();
+        ctx.fill();
+    }
+
+    function drawBackground(dt) {
+        scrollPx += dt;
+
+        // Sol con rayitos
+        const sx = W * 0.86, sy = H * 0.3, sr = 38 * globalScale;
+        const glow = ctx.createRadialGradient(sx, sy, sr * 0.5, sx, sy, sr * 3.2);
+        glow.addColorStop(0, 'rgba(255, 240, 150, 0.85)');
+        glow.addColorStop(1, 'rgba(255, 240, 150, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath(); ctx.arc(sx, sy, sr * 3.2, 0, Math.PI * 2); ctx.fill();
+
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(time * 0.0002);
+        ctx.strokeStyle = 'rgba(255, 224, 102, 0.55)';
+        ctx.lineWidth = 5 * globalScale;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 12; i++) {
+            ctx.rotate(Math.PI / 6);
+            ctx.beginPath();
+            ctx.moveTo(sr * 1.35, 0);
+            ctx.lineTo(sr * 1.8, 0);
+            ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.fillStyle = '#ffe566';
+        ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+
+        // Colinas lejanas
+        hill('rgba(170, 225, 170, 0.85)', 10 * globalScale, H * 0.1, 0.008, 0.35);
+
+        // Nubes decorativas (no se pueden atrapar)
+        for (const d of deco) {
+            d.x -= d.v * dt;
+            if (d.x < -170 * d.s) {
+                d.x = W + 170 * d.s;
+                d.y = Math.random() * H * 0.85;
+            }
+            ctx.globalAlpha = d.a;
+            ctx.fillStyle = '#ffffff';
+            puffPath(d.x, d.y, d.s);
+            ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Colinas cercanas
+        hill('rgba(120, 205, 130, 0.9)', 8 * globalScale, H * 0.055, 0.012, 0.8);
+    }
+
+    // === EFECTOS (confeti, textos flotantes) ===
+    function addConfetti(x, y, count) {
+        const colors = ['#ff5a4d', '#ffc93c', '#2ecc71', '#2f8fe0', '#a05fd0', '#ff8ad0'];
+        for (let i = 0; i < count; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const sp = 2 + Math.random() * 5;
+            fx.push({
+                type: 'confetti', x, y,
+                vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 2,
+                life: 1, decay: 0.012 + Math.random() * 0.01,
+                color: colors[i % colors.length],
+                size: (6 + Math.random() * 6) * globalScale,
+                rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4
+            });
+        }
+    }
+
+    function addText(text, x, y, color, size, life) {
+        fx.push({ type: 'text', text, x, y, vx: 0, vy: -0.9, life: life || 1, decay: 0.014, color, size });
+    }
+
+    function updateFx(dt) {
+        for (let i = fx.length - 1; i >= 0; i--) {
+            const f = fx[i];
+            f.life -= f.decay * dt;
+            if (f.life <= 0) { fx.splice(i, 1); continue; }
+            f.x += f.vx * dt;
+            f.y += f.vy * dt;
+            if (f.type === 'confetti') {
+                f.vy += 0.16 * dt;
+                f.rot += f.vr * dt;
+            }
+        }
+        if (flash) {
+            flash.life -= 0.06 * dt;
+            if (flash.life <= 0) flash = null;
+        }
+    }
+
+    function drawFx() {
+        for (const f of fx) {
+            if (f.type === 'confetti') {
+                ctx.save();
+                ctx.globalAlpha = Math.min(1, f.life * 1.5);
+                ctx.translate(f.x, f.y);
+                ctx.rotate(f.rot);
+                ctx.fillStyle = f.color;
+                ctx.fillRect(-f.size / 2, -f.size / 3, f.size, f.size * 0.66);
+                ctx.restore();
+            } else if (f.type === 'text') {
+                const grow = 1 + (1 - Math.min(1, f.life)) * 0.15;
+                ctx.save();
+                ctx.globalAlpha = Math.min(1, f.life * 2);
+                ctx.font = `700 ${f.size * grow}px Fredoka, Nunito, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.lineJoin = 'round';
+                ctx.lineWidth = f.size * 0.2;
+                ctx.strokeStyle = '#ffffff';
+                ctx.strokeText(f.text, f.x, f.y);
+                ctx.fillStyle = f.color;
+                ctx.fillText(f.text, f.x, f.y);
+                ctx.restore();
+            }
+        }
+        if (flash) {
+            ctx.fillStyle = flash.color + (flash.life * 0.35) + ')';
+            ctx.fillRect(0, 0, W, H);
+        }
     }
 
     // === CLASES DEL JUEGO ===
     class Plane {
         constructor() {
-            this.x = 100;
-            this.y = canvas.height / 2;
-            
-            this.baseSize = 35; // Área de colisión base
-            this.baseImgWidth = 110; 
+            this.baseSize = 35;
+            this.baseImgWidth = 110;
             this.baseImgHeight = 50;
-
-            this.targetX = this.x; 
-            this.targetY = this.y;
             this.particles = [];
+            this.trailTimer = 0;
+            this.x = clamp(W * 0.14, 70, 160);
+            this.y = (this.minY + this.maxY) / 2;
+            this.targetX = this.x;
+            this.targetY = this.y;
         }
 
-        // Obtener medidas escaladas automáticamente
         get size() { return this.baseSize * globalScale; }
         get imgWidth() { return this.baseImgWidth * globalScale; }
         get imgHeight() { return this.baseImgHeight * globalScale; }
 
-        draw() {
-            if (!isPaused) {
-                this.x += (this.targetX - this.x) * 0.15;
-                this.y += (this.targetY - this.y) * 0.15;
-                
-                // Topes adaptables mejorados
-                this.x = Math.max(this.imgWidth / 2, Math.min(canvas.width - this.imgWidth / 2, this.x));
-                this.y = Math.max(topBound, Math.min(canvas.height - bottomBound, this.y));
+        // Límites donde el avión SIEMPRE se ve completo (arriba: debajo del HUD; abajo: sobre la barra de gestos)
+        get minX() { return this.imgWidth / 2 + 4; }
+        get maxX() { return W - this.imgWidth / 2 - 4; }
+        get minY() { return hudBottom + 6 + this.imgHeight / 2; }
+        get maxY() { return H - safeBottom - 16 - this.imgHeight / 2; }
 
-                this.particles.push({ 
+        clamp() {
+            this.x = clamp(this.x, this.minX, this.maxX);
+            this.y = clamp(this.y, this.minY, this.maxY);
+            this.clampTargets();
+        }
+
+        clampTargets() {
+            this.targetX = clamp(this.targetX, this.minX, this.maxX);
+            this.targetY = clamp(this.targetY, this.minY, this.maxY);
+        }
+
+        update(dt) {
+            const k = 1 - Math.pow(0.85, dt);
+            this.x += (this.targetX - this.x) * k;
+            this.y += (this.targetY - this.y) * k;
+            this.x = clamp(this.x, this.minX, this.maxX);
+            this.y = clamp(this.y, this.minY, this.maxY);
+
+            this.trailTimer += dt;
+            if (this.trailTimer >= 1) {
+                this.trailTimer = 0;
+                this.particles.push({
                     x: this.x - (this.imgWidth / 2) + (10 * globalScale),
                     y: this.y + (10 * globalScale) + (Math.random() * 8 - 4),
-                    life: 1.0 
+                    life: 1.0,
+                    star: Math.random() < 0.22
                 });
             }
-
             for (let i = this.particles.length - 1; i >= 0; i--) {
-                let p = this.particles[i];
-                if (!isPaused) {
-                    p.x -= (baseSpeed + 2);
-                    p.life -= 0.05;
+                const p = this.particles[i];
+                p.x -= (baseSpeed + 2) * dt;
+                p.life -= 0.05 * dt;
+                if (p.life <= 0) this.particles.splice(i, 1);
+            }
+        }
+
+        draw() {
+            for (const p of this.particles) {
+                if (p.star) {
+                    ctx.fillStyle = `rgba(255, 205, 40, ${p.life})`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 5 * globalScale * p.life + 1, 0, Math.PI * 2);
+                } else {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${p.life * 0.9})`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, (10 * globalScale) * p.life, 0, Math.PI * 2);
                 }
-                
-                if (p.life <= 0) {
-                    this.particles.splice(i, 1);
-                    continue;
-                }
-                
-                ctx.fillStyle = `rgba(255, 255, 255, ${p.life})`;
-                ctx.beginPath();
-                // El humo también se escala
-                ctx.arc(p.x, p.y, (10 * globalScale) * p.life, 0, Math.PI * 2);
                 ctx.fill();
             }
 
             ctx.save();
             ctx.translate(this.x, this.y);
-            
+
             let tilt = (this.targetY - this.y) * 0.02;
-            if (isPaused) tilt = 0; 
-            tilt = Math.max(-0.3, Math.min(0.3, tilt)); 
+            if (isPaused) tilt = 0;
+            tilt = clamp(tilt, -0.3, 0.3);
             ctx.rotate(tilt);
 
-            // Verificamos si tu imagen ya terminó de descargar correctamente
             if (planeImage.complete && planeImage.naturalHeight !== 0) {
-                // Dibuja tu ilustración
-                ctx.drawImage(planeImage, -this.imgWidth/2, -this.imgHeight/2, this.imgWidth, this.imgHeight);
+                ctx.drawImage(planeImage, -this.imgWidth / 2, -this.imgHeight / 2, this.imgWidth, this.imgHeight);
             } else {
-                // RESPALDO DE EMERGENCIA: Si el internet está lento o falla la foto, no mostramos un cuadro rojo, mostramos un avión.
-                ctx.fillStyle = "transparent"; // Quitamos el fondo rojo
-                ctx.fillRect(-this.imgWidth/2, -this.imgHeight/2, this.imgWidth, this.imgHeight);
-                
-                // Dibujamos un emoji escalado
-                ctx.fillStyle = "#ffffff"; // Sombrita blanca
+                ctx.fillStyle = "#ffffff";
                 ctx.font = `${40 * globalScale}px Arial`;
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
                 ctx.fillText("✈️", 0, 0);
             }
-
             ctx.restore();
         }
 
+        // Área de choque un poco más amable para los niños
         collidesWith(cloud) {
             const dx = this.x - cloud.x;
-            const dy = this.y - cloud.y;
+            const dy = this.y - cloud.cy;
             const distance = Math.sqrt(dx * dx + dy * dy);
-            // Comprobación de colisión también usa las medidas escaladas
-            return distance < (this.size + cloud.radius - (15 * globalScale));
+            return distance < (this.size * 0.8 + cloud.radius * 0.85);
         }
     }
 
     class Cloud {
-        constructor(x, y, number, speed) {
+        constructor(x, y, number, speed, tint) {
             this.x = x;
             this.y = y;
+            this.cy = y;
             this.number = number;
             this.speed = speed;
-            this.baseRadius = 45; 
+            this.tint = tint;
+            this.phase = Math.random() * 6;
+            this.baseRadius = 45;
             this.active = true;
         }
 
         get radius() { return this.baseRadius * globalScale; }
 
-        update() {
-            if (!isPaused) {
-                this.x -= this.speed;
-                if (this.x < -100) {
-                    this.active = false;
-                }
-            }
+        update(dt) {
+            this.x -= this.speed * dt;
+            this.cy = this.y + Math.sin(time * 0.004 + this.phase) * 4 * globalScale;
+            if (this.x < -140 * globalScale) this.active = false;
         }
 
         draw() {
-            if (!this.active) return;
+            const s = globalScale, r = this.radius, x = this.x, y = this.cy;
 
-            let r = this.radius;
-            let s = globalScale; // Factor de escala para las sub-partes de la nube
-
-            ctx.fillStyle = "white";
+            // Brillo suave alrededor para que se note que se puede atrapar
+            const g = ctx.createRadialGradient(x, y, r * 0.6, x, y, r * 1.75);
+            g.addColorStop(0, 'rgba(255,255,255,0.6)');
+            g.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = g;
             ctx.beginPath();
-            ctx.arc(this.x, this.y, r, 0, Math.PI * 2);
-            ctx.arc(this.x - 30*s, this.y + 10*s, 30*s, 0, Math.PI * 2);
-            ctx.arc(this.x + 30*s, this.y + 10*s, 30*s, 0, Math.PI * 2);
-            ctx.arc(this.x, this.y - 20*s, 35*s, 0, Math.PI * 2);
+            ctx.arc(x, y, r * 1.75, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.fillStyle = "rgba(0,0,0,0.05)";
-            ctx.beginPath();
-            ctx.arc(this.x, this.y + 15*s, r - 5*s, 0, Math.PI);
+            // Sombra inferior azulada
+            ctx.fillStyle = 'rgba(90,150,210,0.38)';
+            puffPath(x, y, s, 0, 9 * s);
             ctx.fill();
 
-            ctx.fillStyle = "#1b4f72"; 
-            ctx.font = `900 ${36 * s}px Nunito`; // La fuente también se encoge
+            // Cuerpo con degradado
+            const lg = ctx.createLinearGradient(0, y - 55 * s, 0, y + 40 * s);
+            lg.addColorStop(0, '#ffffff');
+            lg.addColorStop(1, this.tint);
+            ctx.fillStyle = lg;
+            puffPath(x, y, s);
+            ctx.fill();
+
+            // Brillito
+            ctx.fillStyle = 'rgba(255,255,255,0.95)';
+            ctx.beginPath();
+            ctx.arc(x - 22 * s, y - 34 * s, 8 * s, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Número con contorno blanco (se lee fácil)
+            ctx.font = `700 ${40 * s}px Fredoka, Nunito, sans-serif`;
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText(this.number, this.x, this.y);
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = 7 * s;
+            ctx.strokeStyle = '#ffffff';
+            ctx.strokeText(this.number, x, y + 2 * s);
+            ctx.fillStyle = '#1f5fa8';
+            ctx.fillText(this.number, x, y + 2 * s);
         }
     }
 
-    let plane;
-    let clouds = [];
-
     // === LÓGICA MATEMÁTICA Y DIFICULTAD ===
     function generateMath() {
+        const prevLevel = level;
         level = Math.floor(score / 10) + 1;
         if (level > 10) level = 10;
         levelDisplay.innerText = level;
+        baseSpeed = 2.0 + ((level - 1) * 0.45);
+
+        if (level > prevLevel && isPlaying) {
+            addText('¡Nivel ' + level + '!', W / 2, H * 0.5, '#ff8a00', 64 * globalScale, 1.6);
+        }
 
         let a, b, ans;
         let levelMax = level * 10;
@@ -579,20 +847,20 @@
         if (currentGameMode === 'mixto') {
             isAddition = Math.random() > 0.5;
         }
-        
+
         if (isAddition) {
             while (!valid) {
                 let ta = Math.floor(Math.random() * 10);
-                let tb = Math.floor(Math.random() * (10 - ta)); 
+                let tb = Math.floor(Math.random() * (10 - ta));
                 let ua = Math.floor(Math.random() * 10);
-                let ub = Math.floor(Math.random() * (10 - ua)); 
+                let ub = Math.floor(Math.random() * (10 - ua));
 
                 a = ta * 10 + ua;
                 b = tb * 10 + ub;
                 ans = a + b;
 
                 let minForLevel = (level - 1) * 10;
-                if (level === 1) minForLevel = 0; 
+                if (level === 1) minForLevel = 0;
 
                 if (a > 0 && b > 0 && ans <= levelMax && ans > minForLevel) {
                     valid = true;
@@ -600,15 +868,15 @@
             }
             if (b > a) { let temp = a; a = b; b = temp; }
             currentMath = { a, b, ans };
-            operationDisplay.innerText = `${a} + ${b}`;
+            operationDisplay.innerText = `${a} + ${b} = ?`;
 
         } else {
             while (!valid) {
                 let ta = Math.floor(Math.random() * 10);
                 let ua = Math.floor(Math.random() * 10);
-                
-                let tb = Math.floor(Math.random() * (ta + 1)); 
-                let ub = Math.floor(Math.random() * (ua + 1)); 
+
+                let tb = Math.floor(Math.random() * (ta + 1));
+                let ub = Math.floor(Math.random() * (ua + 1));
 
                 a = ta * 10 + ua;
                 b = tb * 10 + ub;
@@ -617,82 +885,114 @@
                 let minForLevel = (level - 1) * 10;
                 if (level === 1) minForLevel = 0;
 
-                if (a > 0 && b > 0 && a <= levelMax && a > minForLevel && a !== b) {
+                if (a > 0 && b > 0 && ans > 0 && a <= levelMax && a > minForLevel && a !== b) {
                     valid = true;
                 }
             }
             currentMath = { a, b, ans };
-            operationDisplay.innerText = `${a} - ${b}`;
+            operationDisplay.innerText = `${a} - ${b} = ?`;
         }
+
+        // Animación de "pop" cuando cambia la operación
+        operationDisplay.classList.remove('pop');
+        void operationDisplay.offsetWidth;
+        operationDisplay.classList.add('pop');
     }
 
-    function handleCloudSpawning() {
-        if (isPaused) return;
+    // === NUBES ESCALONADAS: 4 nubes que llegan una tras otra, en zigzag, cubriendo desde arriba hasta abajo ===
+    function spawnWave() {
+        const s = globalScale;
 
-        cloudSpawnTimer++;
-        if (cloudSpawnTimer >= spawnInterval) {
-            cloudSpawnTimer = 0;
-            correctCloudCounter++;
+        // Rango vertical que el avión puede alcanzar (incluye los extremos de arriba y abajo)
+        const top = plane.minY + 4 * s;
+        const bottom = plane.maxY - 4 * s;
+        const span = Math.max(40, bottom - top);
 
-            // Ajustamos el rango de salida de las nubes en Y respetando los nuevos topes del avión
-            let randomY = Math.random() * (canvas.height - topBound - bottomBound) + topBound;
-            let startX = canvas.width + 50;
-
-            let numToSpawn;
-            
-            if (correctCloudCounter >= 2 && Math.random() > 0.3) {
-                numToSpawn = currentMath.ans;
-                correctCloudCounter = 0;
-            } else {
-                do {
-                    numToSpawn = currentMath.ans + Math.floor(Math.random() * 15) - 7;
-                } while (numToSpawn === currentMath.ans || numToSpawn < 0);
+        // Alturas: una nube siempre muy arriba, otra muy abajo y dos en medio.
+        // Se mezclan para que dos nubes seguidas queden lejos una de otra (hay que moverse).
+        const slots = [
+            Math.random() * 0.08,
+            0.92 + Math.random() * 0.08,
+            0.22 + Math.random() * 0.16,
+            0.60 + Math.random() * 0.16
+        ];
+        let order = slots, tries = 0, ok = false;
+        while (!ok && tries++ < 40) {
+            order = slots.slice().sort(() => Math.random() - 0.5);
+            ok = true;
+            for (let i = 1; i < order.length; i++) {
+                if (Math.abs(order[i] - order[i - 1]) < 0.3) { ok = false; break; }
             }
+        }
 
-            clouds.push(new Cloud(startX, randomY, numToSpawn, baseSpeed));
+        const n = order.length;
+        const correctIdx = Math.floor(Math.random() * n);
+
+        // Números equivocados distintos entre sí y distintos de la respuesta
+        const offsets = [-10, -5, -3, -2, -1, 1, 2, 3, 5, 10];
+        const wrongs = [];
+        let guard = 0;
+        while (wrongs.length < n - 1 && guard++ < 80) {
+            const cand = currentMath.ans + offsets[Math.floor(Math.random() * offsets.length)];
+            if (cand >= 1 && cand !== currentMath.ans && !wrongs.includes(cand)) wrongs.push(cand);
+        }
+        while (wrongs.length < n - 1) wrongs.push(currentMath.ans + wrongs.length + 11);
+
+        // Separación horizontal: una nube después de otra
+        const gapX = Math.max(W * 0.13, 80 * s);
+        let w = 0;
+        const wave = [];
+        for (let i = 0; i < n; i++) {
+            const y = top + span * order[i];
+            const x = W + 70 * s + i * gapX + (Math.random() - 0.5) * gapX * 0.2;
+            const number = (i === correctIdx) ? currentMath.ans : wrongs[w++];
+            const tint = CLOUD_TINTS[Math.floor(Math.random() * CLOUD_TINTS.length)];
+            wave.push(new Cloud(x, y, number, baseSpeed, tint));
+        }
+        clouds.push(...wave);
+        lastWave = wave[n - 1];   // la última nube de la tanda marca cuándo sale la siguiente
+    }
+
+    function handleCloudSpawning(dt) {
+        if (nextWaveIn > 0) {
+            nextWaveIn -= dt * 16.667;
+            return;
+        }
+        // La siguiente tanda sale cuando la última nube de la anterior ya avanzó; cada nivel, un poco más junto
+        const gap = W * (0.3 - level * 0.018);
+        if (!lastWave || !lastWave.active || lastWave.x < W - gap) {
+            spawnWave();
         }
     }
 
     // === CONTROLES (Movimiento Relativo / Estilo Trackpad) ===
-    
-    // Variables para calcular el deslizamiento
     let lastPointerX = 0;
     let lastPointerY = 0;
     let isDragging = false;
 
-    // -- CONTROLES TÁCTILES (Celulares / Tablets) --
+    function dragBy(currentX, currentY) {
+        plane.targetX += currentX - lastPointerX;
+        plane.targetY += currentY - lastPointerY;
+        plane.clampTargets();
+        lastPointerX = currentX;
+        lastPointerY = currentY;
+    }
+
+    // -- TÁCTIL (Celulares / Tablets) --
     canvas.addEventListener('touchstart', (e) => {
         if (!isPlaying || isPaused) return;
-        // Al tocar, guardamos la posición inicial del dedo
+        e.preventDefault();
         lastPointerX = e.touches[0].clientX;
         lastPointerY = e.touches[0].clientY;
     }, { passive: false });
 
     canvas.addEventListener('touchmove', (e) => {
         if (!isPlaying || isPaused) return;
-        e.preventDefault(); // Evita que la pantalla haga "scroll" por accidente
-        
-        const currentX = e.touches[0].clientX; 
-        const currentY = e.touches[0].clientY;
-        
-        // Calculamos cuánto se movió el dedo desde el último milisegundo
-        const deltaX = currentX - lastPointerX;
-        const deltaY = currentY - lastPointerY;
-        
-        // Movemos el avión esa misma distancia (movimiento relativo)
-        plane.targetX += deltaX; 
-        plane.targetY += deltaY;
-        
-        // Evitamos que el objetivo se salga de los límites de la pantalla (igual que en draw)
-        plane.targetX = Math.max(plane.imgWidth / 2, Math.min(canvas.width - plane.imgWidth / 2, plane.targetX));
-        plane.targetY = Math.max(topBound, Math.min(canvas.height - bottomBound, plane.targetY));
-
-        // Actualizamos la última posición para el siguiente movimiento
-        lastPointerX = currentX;
-        lastPointerY = currentY;
+        e.preventDefault();
+        dragBy(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: false });
 
-    // -- CONTROLES CON RATÓN (PC) --
+    // -- RATÓN (PC) --
     canvas.addEventListener('mousedown', (e) => {
         if (!isPlaying || isPaused) return;
         isDragging = true;
@@ -700,184 +1000,185 @@
         lastPointerY = e.clientY;
     });
 
-    window.addEventListener('mouseup', () => {
-        isDragging = false; // Al soltar el clic, deja de moverse
-    });
+    window.addEventListener('mouseup', () => { isDragging = false; });
 
     canvas.addEventListener('mousemove', (e) => {
-        if (!isPlaying || isPaused || !isDragging) return; // Solo se mueve si mantienes el clic presionado
-        
-        const currentX = e.clientX; 
-        const currentY = e.clientY;
-        
-        const deltaX = currentX - lastPointerX;
-        const deltaY = currentY - lastPointerY;
-        
-        plane.targetX += deltaX; 
-        plane.targetY += deltaY;
-        
-        plane.targetX = Math.max(plane.imgWidth / 2, Math.min(canvas.width - plane.imgWidth / 2, plane.targetX));
-        plane.targetY = Math.max(topBound, Math.min(canvas.height - bottomBound, plane.targetY));
-
-        lastPointerX = currentX;
-        lastPointerY = currentY;
+        if (!isPlaying || isPaused || !isDragging) return;
+        dragBy(e.clientX, e.clientY);
     });
 
-    // === BUCLE PRINCIPAL ===
-    function gameLoop() {
-        if (!isPlaying) return;
+    // -- TECLADO (PC): flechas o WASD --
+    window.addEventListener('keydown', (e) => {
+        if (!isPlaying || isPaused || !plane) return;
+        const step = 34 * globalScale;
+        const k = e.key.toLowerCase();
+        if (k === 'arrowup' || k === 'w') plane.targetY -= step;
+        else if (k === 'arrowdown' || k === 's') plane.targetY += step;
+        else if (k === 'arrowleft' || k === 'a') plane.targetX -= step;
+        else if (k === 'arrowright' || k === 'd') plane.targetX += step;
+        else return;
+        e.preventDefault();
+        plane.clampTargets();
+    });
 
-        if (isPaused) {
-            animationId = requestAnimationFrame(gameLoop);
-            return;
+    // === BUCLE PRINCIPAL (siempre corre: el fondo se anima también en los menús) ===
+    let lastTs = 0;
+    function frame(ts) {
+        requestAnimationFrame(frame);
+        const dt = Math.min(2.5, (ts - lastTs) / 16.667 || 1);
+        lastTs = ts;
+
+        const mdt = isPaused ? 0 : dt;
+        time += mdt * 16.667;
+
+        ctx.clearRect(0, 0, W, H);
+        drawBackground(mdt);
+
+        if (isPlaying) {
+            if (!isPaused) updateGame(dt);
         }
 
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (isPlaying || clouds.length) {
+            for (const c of clouds) if (c.active) c.draw();
+        }
+        if (isPlaying && plane) plane.draw();
 
-        handleCloudSpawning();
-        plane.draw();
+        updateFx(mdt);
+        drawFx();
+    }
+
+    function updateGame(dt) {
+        if (++hudTick % 45 === 0) measureHud();
+
+        plane.update(dt);
+        handleCloudSpawning(dt);
 
         for (let i = clouds.length - 1; i >= 0; i--) {
-            let c = clouds[i];
-            
-            if (c.active) {
-                c.update();
-                c.draw();
+            const c = clouds[i];
+            c.update(dt);
+            if (!c.active) { clouds.splice(i, 1); continue; }
 
-                if (plane.collidesWith(c)) {
-                    c.active = false; 
-                    
-                    if (c.number === currentMath.ans) {
-                        score++;
-                        scoreDisplay.innerText = score;
-                        
-                        // Revisamos si ya completó el nivel 10 (100 puntos)
-                        if (score >= 100) {
-                            gameWin();
-                            return; // Terminamos el ciclo
-                        }
-                        
-                        // ¡AQUÍ ESTÁ EL AJUSTE DE VELOCIDAD!
-                        // Antes: 1.5 + ((level - 1) * 0.25)
-                        // Ahora: 1.5 + ((level - 1) * 0.4) -> ¡Sube mucho más rápido por nivel!
-                        baseSpeed = 1.5 + ((level - 1) * 0.4);
-                        
-                        // También haremos que las nubes salgan aún más seguido
-                        // Antes: 100 - ((level - 1) * 8)
-                        // Ahora: 100 - ((level - 1) * 10)
-                        spawnInterval = Math.max(20, 100 - ((level - 1) * 10));
+            if (plane.collidesWith(c)) {
+                if (c.number === currentMath.ans) {
+                    // ¡Correcto!
+                    score++;
+                    scoreDisplay.innerText = score;
+                    addConfetti(c.x, c.cy, 26);
+                    addText(PRAISE[Math.floor(Math.random() * PRAISE.length)], c.x, c.cy - 30 * globalScale, '#27ae60', 40 * globalScale, 1);
+                    flash = { color: 'rgba(46, 204, 113, ', life: 1 };
+                    clouds = [];
+                    lastWave = null;
+                    nextWaveIn = 900;
 
-                        generateMath();
-                        
-                        ctx.fillStyle = "rgba(46, 204, 113, 0.3)";
-                        ctx.fillRect(0, 0, canvas.width, canvas.height);
-                    } else {
-                        loseLife();
-                        generateMath(); 
-                        clouds.forEach(cl => cl.active = false);
-                    }
+                    if (score >= 100) { gameWin(); return; }
+                    generateMath();
+                } else {
+                    // Nube equivocada
+                    addText('¡Ups!', c.x, c.cy - 30 * globalScale, '#e74c3c', 40 * globalScale, 1);
+                    flash = { color: 'rgba(231, 76, 60, ', life: 1 };
+                    clouds = [];
+                    lastWave = null;
+                    nextWaveIn = 1300;
+                    loseLife();
+                    if (!isPlaying) return;
+                    generateMath();
                 }
-            } else {
-                clouds.splice(i, 1);
+                return;
             }
         }
-
-        animationId = requestAnimationFrame(gameLoop);
     }
 
     function loseLife() {
         lives--;
-        ctx.fillStyle = "rgba(231, 76, 60, 0.5)";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
         updateLivesUI();
         if (lives <= 0) gameOver();
     }
 
     function updateLivesUI() {
         let hearts = "";
-        for(let i=0; i<lives; i++) hearts += "❤️";
+        for (let i = 0; i < lives; i++) hearts += "❤️";
         livesDisplay.innerText = hearts;
     }
 
     function showStartMenu() {
+        isPlaying = false;
+        clouds = [];
         screenStart.classList.remove('hidden');
         screenGameOver.classList.add('hidden');
         uiHud.style.display = 'none';
-        exitModal.style.display = 'none'; 
+        exitModal.style.display = 'none';
     }
 
     function startGame(mode) {
-        currentGameMode = mode; 
-        resizeCanvas();
+        currentGameMode = mode;
 
         score = 0;
         lives = 3;
         level = 1;
-        baseSpeed = 1.5; 
-        spawnInterval = 100; 
-        cloudSpawnTimer = 0;
-        correctCloudCounter = 0;
-        clouds = []; 
+        baseSpeed = 2.0;
+        clouds = [];
+        fx = [];
+        flash = null;
+        lastWave = null;
+        nextWaveIn = 1800;   // tiempo para leer la operación antes de que lleguen las nubes
         isPaused = false;
-        
+
         scoreDisplay.innerText = score;
         updateLivesUI();
-        
+
         screenStart.classList.add('hidden');
         screenGameOver.classList.add('hidden');
         uiHud.style.display = 'flex';
 
+        // Medimos con el HUD ya visible para fijar bien los límites de vuelo
+        resizeCanvas();
+
         plane = new Plane();
-        plane.x = 100; 
-        plane.y = canvas.height / 2;
-        plane.targetX = 100; 
-        plane.targetY = canvas.height / 2;
-        
         generateMath();
 
         isPlaying = true;
-        if(animationId) cancelAnimationFrame(animationId);
-        gameLoop();
     }
 
     function gameOver() {
         isPlaying = false;
+        clouds = [];
         uiHud.style.display = 'none';
-        
-        // Configuración de interfaz para la derrota
+
         document.getElementById('end-title').innerText = "¡Aterrizaje Forzoso!";
-        document.getElementById('end-title').style.color = "#e74c3c";
+        document.getElementById('end-title').style.color = "#fff";
         document.getElementById('end-stats-box').style.borderColor = "#e74c3c";
-        
+
         document.getElementById('end-level-text').style.display = 'block';
         document.getElementById('final-level').innerText = level;
         document.getElementById('final-score').innerText = score;
         document.getElementById('end-errors-text').style.display = 'none';
-        
+
         screenGameOver.classList.remove('hidden');
     }
 
     function gameWin() {
         isPlaying = false;
+        clouds = [];
         uiHud.style.display = 'none';
-        
-        // Configuración de interfaz para la victoria
+        addConfetti(W / 2, H * 0.4, 90);
+
         document.getElementById('end-title').innerText = "¡Misión Cumplida!";
-        document.getElementById('end-title').style.color = "#f1c40f"; // Color dorado
+        document.getElementById('end-title').style.color = "#fff";
         document.getElementById('end-stats-box').style.borderColor = "#f1c40f";
-        
-        document.getElementById('end-level-text').style.display = 'none'; // Ocultamos el nivel porque ya llegó al 10
+
+        document.getElementById('end-level-text').style.display = 'none';
         document.getElementById('final-score').innerText = score;
-        
+
         let errores = 3 - lives;
         let errorText = errores === 0 ? "¡0! ¡Vuelo Perfecto!" : errores;
         document.getElementById('final-errors').innerText = errorText;
         document.getElementById('final-errors').style.color = errores === 0 ? "#2ecc71" : "#e74c3c";
-        document.getElementById('end-errors-text').style.display = 'block'; // Mostramos el texto de errores
+        document.getElementById('end-errors-text').style.display = 'block';
 
         screenGameOver.classList.remove('hidden');
     }
 
+    requestAnimationFrame(frame);
 </script>
 
 </body>
