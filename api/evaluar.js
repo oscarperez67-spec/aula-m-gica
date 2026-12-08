@@ -56,7 +56,7 @@ export default async function handler(req, res) {
   `;
 
   // Arreglo de modelos de respaldo. Se probarán en orden.
-  const modelos = ["gemini-3.8-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
+  const modelos = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-4-hydrogen"];
   let ultimoError = null;
 
   for (const modelo of modelos) {
@@ -66,7 +66,10 @@ export default async function handler(req, res) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: "application/json" }
+          generationConfig: {
+            responseMimeType: "application/json",
+            thinkingConfig: { thinkingLevel: "LOW" }
+          }
         })
       });
 
