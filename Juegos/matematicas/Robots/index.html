@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_original = '''<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -240,9 +240,9 @@ button:active { transform: translateY(.8vmin); box-shadow: 0 .2vmin 0 #1b4fb5; }
 }
 
 /* ============ FIN, RÉCORDS Y SALÓN DE LA FAMA ============ */
-input[type="text"] {
-  font-family: inherit; font-size: 4.4vmin; padding: 1.4vmin; border-radius: 2.5vmin; border: .7vmin solid var(--tinta);
-  text-align: center; width: 80%; margin-bottom: 1vmin; color: var(--tinta); background: #fff;
+input[type="text"], input[type="password"], select {
+  font-family: inherit; font-size: 4vmin; padding: 1.4vmin 2vmin; border-radius: 2.5vmin; border: .7vmin solid var(--tinta);
+  text-align: center; width: 85%; max-width: 440px; margin-bottom: 1.6vmin; color: var(--tinta); background: #fff;
   -webkit-user-select: text; user-select: text;
 }
 #tabla-posiciones h3 { font-size: 4.2vmin; margin: 2vmin 0 1vmin; }
@@ -255,7 +255,7 @@ li strong { margin: 0 .6vmin; }
   border: .5vmin solid #fff; box-shadow: 0 .4vmin 0 rgba(23,48,107,.35);
 }
 .m1 { background: #ffb800; } .m2 { background: #9aa7b8; } .m3 { background: #d98a4b; }
-.contenedor-scroll { max-height: 56vh; overflow-y: auto; -webkit-overflow-scrolling: touch; text-align: left; padding-right: 1vmin; }
+.contenedor-scroll { max-height: 52vh; overflow-y: auto; -webkit-overflow-scrolling: touch; text-align: left; padding-right: 1vmin; }
 .grado-titulo {
   background: var(--azul); color: #fff; font-weight: 700; font-size: 5vmin; text-align: center;
   border-radius: 2.5vmin; padding: .8vmin; margin-top: 3vmin;
@@ -263,6 +263,52 @@ li strong { margin: 0 .6vmin; }
 .contenedor-scroll .grado-titulo:first-child { margin-top: 0; }
 .op-titulo { color: var(--violeta); font-size: 4.2vmin; margin-top: 2vmin; border-bottom: .4vmin solid #d9ccff; padding-bottom: .6vmin; }
 .vacio { font-size: 3.4vmin; color: #6b7aa3; margin: 1vmin 0; text-align: left; }
+
+.acciones-fama {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5vmin; margin-top: 2.2vmin;
+}
+.acciones-fama button { margin: 0; }
+.btn-reinicio-records {
+  background: var(--violeta); box-shadow: 0 1vmin 0 #5230b8; font-size: 3.2vmin;
+}
+
+/* ============ MODAL REINICIO DE RÉCORDS ============ */
+.modal-overlay {
+  display: none; position: fixed; left: 0; top: 0; width: 100%; height: 100%;
+  background: rgba(23, 48, 107, 0.72); z-index: 50; padding: 3vmin;
+  align-items: center; justify-content: center;
+}
+.modal-overlay.activo { display: flex; }
+.modal-caja {
+  width: 100%; max-width: 90vmin; background: #fff; border: .9vmin solid var(--tinta);
+  border-radius: 4.5vmin; padding: 3.5vmin 4vmin; text-align: center;
+  box-shadow: 0 1.2vmin 0 var(--tinta);
+}
+.modal-titulo {
+  font-size: 5vmin; font-weight: 700; color: var(--tinta); margin: 0 0 1.8vmin;
+}
+.modal-sub {
+  font-size: 3.4vmin; color: #475b8c; margin: 0 0 2vmin;
+}
+.modal-error {
+  color: #c4122f; font-weight: 700; font-size: 3.2vmin; min-height: 4vmin; margin-bottom: 1vmin;
+}
+.opcion-box {
+  background: #f2f7ff; border: .5vmin solid #c7dafc; border-radius: 3vmin;
+  padding: 2vmin; margin-bottom: 2vmin;
+}
+.opcion-box h4 {
+  margin: 0 0 1.4vmin; font-size: 3.8vmin; color: var(--tinta);
+}
+.btn-peligro {
+  background: var(--coral); box-shadow: 0 1vmin 0 #b92c45; font-size: 3.6vmin;
+}
+.btn-secundario {
+  background: #8a99bd; box-shadow: 0 1vmin 0 #5b688a; font-size: 3.4vmin;
+}
+.btn-confirmar-ok {
+  background: var(--menta); box-shadow: 0 1vmin 0 #12906c; font-size: 3.6vmin;
+}
 
 @media (prefers-reduced-motion: reduce) { .nube, .engrane { animation: none; } }
 </style>
@@ -394,7 +440,65 @@ li strong { margin: 0 .6vmin; }
       <h2 class="titulo">Los Mejores Defensores</h2>
       <div class="tarjeta">
         <div id="contenedor-fama" class="contenedor-scroll"></div>
-        <button onclick="mostrarPantalla('pantalla-grado')" class="btn-volver"><svg class="ico" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver al Menú</button>
+        <div class="acciones-fama">
+          <button onclick="mostrarPantalla('pantalla-grado')" class="btn-volver"><svg class="ico" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver al Menú</button>
+          <button onclick="abrirModalReinicio()" class="btn-reinicio-records"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Reinicio de Récords</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Reinicio de Récords -->
+  <div id="modal-reinicio" class="modal-overlay" onclick="if(event.target===this) cerrarModalReinicio()">
+    <div class="modal-caja">
+      <!-- Paso 1: PIN -->
+      <div id="paso-pin">
+        <h3 class="modal-titulo">Reinicio de Récords</h3>
+        <p class="modal-sub">Ingresa el PIN de administrador:</p>
+        <input type="password" id="input-pin-admin" inputmode="numeric" maxlength="4" placeholder="••••" onkeydown="if(event.key==='Enter') verificarPinAdmin()">
+        <div id="error-pin" class="modal-error"></div>
+        <div>
+          <button onclick="verificarPinAdmin()" class="btn-confirmar-ok">Entrar</button>
+          <button onclick="cerrarModalReinicio()" class="btn-secundario">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Paso 2: Opciones de reinicio -->
+      <div id="paso-opciones" style="display:none;">
+        <h3 class="modal-titulo">¿Qué récords deseas reiniciar?</h3>
+
+        <div class="opcion-box">
+          <h4>Opción 1: Reiniciar todos</h4>
+          <button onclick="pedirConfirmacionReinicio('todos')" class="btn-peligro">Reiniciar TODOS los Récords</button>
+        </div>
+
+        <div class="opcion-box">
+          <h4>Opción 2: Escoger cuál reiniciar</h4>
+          <select id="select-grado-reset" onchange="actualizarOpcionesOperacionReset()">
+            <option value="1">1er Año</option>
+            <option value="2">2do Año</option>
+            <option value="3">3er Año</option>
+            <option value="4">4to Año</option>
+            <option value="5">5to Año</option>
+            <option value="6">6to Año</option>
+          </select>
+          <br>
+          <select id="select-op-reset"></select>
+          <br>
+          <button onclick="pedirConfirmacionReinicio('especifico')" style="font-size:3.5vmin;">Reiniciar Selección</button>
+        </div>
+
+        <button onclick="cerrarModalReinicio()" class="btn-secundario">Cerrar</button>
+      </div>
+
+      <!-- Paso 3: Confirmación -->
+      <div id="paso-confirmar" style="display:none;">
+        <h3 class="modal-titulo">¿Estás seguro?</h3>
+        <p id="texto-confirmacion" class="modal-sub"></p>
+        <div>
+          <button onclick="ejecutarReinicioRecords()" class="btn-peligro">Sí, reiniciar</button>
+          <button onclick="volverAOpcionesReinicio()" class="btn-secundario">Cancelar</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1205,6 +1309,92 @@ function mostrarSalonFama() {
   });
 }
 
+// --- ADMINISTRACIÓN DE RÉCORDS (PIN 1412) ---
+const PIN_ADMIN_RECORDS = '1412';
+let modoReinicioPendiente = 'todos';
+
+function abrirModalReinicio() {
+  document.getElementById('input-pin-admin').value = '';
+  document.getElementById('error-pin').innerText = '';
+  document.getElementById('paso-pin').style.display = 'block';
+  document.getElementById('paso-opciones').style.display = 'none';
+  document.getElementById('paso-confirmar').style.display = 'none';
+  document.getElementById('modal-reinicio').classList.add('activo');
+  setTimeout(() => document.getElementById('input-pin-admin').focus(), 80);
+}
+
+function cerrarModalReinicio() {
+  document.getElementById('modal-reinicio').classList.remove('activo');
+}
+
+function verificarPinAdmin() {
+  const pinIngresado = document.getElementById('input-pin-admin').value.trim();
+  if (pinIngresado === PIN_ADMIN_RECORDS) {
+    document.getElementById('error-pin').innerText = '';
+    document.getElementById('paso-pin').style.display = 'none';
+    document.getElementById('paso-opciones').style.display = 'block';
+    actualizarOpcionesOperacionReset();
+  } else {
+    document.getElementById('error-pin').innerText = 'PIN incorrecto. Intenta de nuevo.';
+    document.getElementById('input-pin-admin').value = '';
+    document.getElementById('input-pin-admin').focus();
+  }
+}
+
+function actualizarOpcionesOperacionReset() {
+  const grado = parseInt(document.getElementById('select-grado-reset').value, 10);
+  const selectOp = document.getElementById('select-op-reset');
+  let html = `
+    <option value="todas">Todas las operaciones de Grado ${grado}</option>
+    <option value="suma">Sumas (+)</option>
+    <option value="resta">Restas (−)</option>
+    <option value="mixto">Sumas y Restas</option>
+  `;
+  if (grado >= 2) {
+    html += `<option value="multiplicacion">Multiplicación (×)</option>`;
+  }
+  selectOp.innerHTML = html;
+}
+
+function pedirConfirmacionReinicio(modo) {
+  modoReinicioPendiente = modo;
+  const texto = document.getElementById('texto-confirmacion');
+  if (modo === 'todos') {
+    texto.innerText = 'Se borrarán TODOS los récords de todos los grados y operaciones.';
+  } else {
+    const grado = document.getElementById('select-grado-reset').value;
+    const op = document.getElementById('select-op-reset').value;
+    const nombreOp = op === 'todas' ? 'todas las operaciones' : operacionesNombres[op];
+    texto.innerText = `Se borrarán los récords de Grado ${grado} (${nombreOp}).`;
+  }
+  document.getElementById('paso-opciones').style.display = 'none';
+  document.getElementById('paso-confirmar').style.display = 'block';
+}
+
+function volverAOpcionesReinicio() {
+  document.getElementById('paso-confirmar').style.display = 'none';
+  document.getElementById('paso-opciones').style.display = 'block';
+}
+
+function ejecutarReinicioRecords() {
+  let ruta = 'records';
+  if (modoReinicioPendiente === 'especifico') {
+    const grado = document.getElementById('select-grado-reset').value;
+    const op = document.getElementById('select-op-reset').value;
+    ruta = op === 'todas' ? `records/grado${grado}` : `records/grado${grado}/${op}`;
+  }
+
+  db.ref(ruta).remove()
+    .then(() => {
+      cerrarModalReinicio();
+      mostrarSalonFama();
+      alert('¡Récords reiniciados correctamente!');
+    })
+    .catch((err) => {
+      alert('Error al reiniciar récords: ' + err.message);
+    });
+}
+
 // --- ARRANQUE: dibuja la ciudad y los engranes de las vidas ---
 (function iniciarEscena() {
   document.getElementById('ciudad-lejos').innerHTML = ciudadSVG(7, '#b9c6ff', '#fff6c8', 90, 190, false);
@@ -1214,3 +1404,9 @@ function mostrarSalonFama() {
 </script>
 </body>
 </html>
+'''
+
+with open('index.html', 'w', encoding='utf-8') as f:
+    f.write(html_original)
+
+print("index.html generado con éxito. Tamaño:", len(html_original), "caracteres")
